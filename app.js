@@ -266,8 +266,8 @@
     const items = [
       find(i => i.model === 'PRO X SUPERLIGHT 2') || find(i => i.kind === 'mouse'),
       find(i => i.model === '60HE+') || find(i => i.model === '80HE') || find(i => i.kind === 'keyboard'),
-      find(i => i.model === 'A9 Plus') || find(i => i.brandId === 'atk' && i.kind === 'mouse'),
       find(i => i.model === 'PRO X 2 LIGHTSPEED') || find(i => i.kind === 'headset'),
+      find(i => i.model === 'Scarlett 2i2 4th Gen') || find(i => i.model === 'SM7B') || find(i => i.kind === 'soundcard'),
     ].filter(Boolean);
     return items;
   }
@@ -355,10 +355,10 @@
     if (!body) return;
     const find = (pred) => appState.catalog.find(pred);
     const items = [
-      find(i => i.model.includes('影刺')) || find(i => i.kind === 'headset'),
-      find(i => i.model === 'A9 Plus') || find(i => i.kind === 'mouse'),
-      find(i => i.model === 'Win68HE') || find(i => i.kind === 'keyboard'),
-      find(i => i.model === 'AudioX') || find(i => i.kind === 'soundcard'),
+      find(i => i.model === 'PRO X SUPERLIGHT 2') || find(i => i.kind === 'mouse'),
+      find(i => i.model === '60HE+') || find(i => i.model === '80HE') || find(i => i.kind === 'keyboard'),
+      find(i => i.model === 'PRO X 2 LIGHTSPEED') || find(i => i.kind === 'headset'),
+      find(i => i.model === 'Scarlett 2i2 4th Gen') || find(i => i.model === 'SM7B') || find(i => i.kind === 'soundcard'),
     ].filter(Boolean);
 
     if (!items.length) return;
