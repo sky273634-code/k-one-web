@@ -1082,6 +1082,85 @@
     ctx.textAlign = 'left';
   }
 
+  // ==================== LIQUID GLASS & WALLPAPER STYLE ENGINE (MATCHING K ONE DESKTOP!) ====================
+  const WEB_WALLPAPERS = [
+    { id: 'cobalt', name: '液态钴蓝', img: './wallpapers/cobalt.jpg', theme: 'light', dot: 'linear-gradient(135deg,#2563EB,#93C5FD)' },
+    { id: 'silk', name: '银翼丝绸', img: './wallpapers/silk.jpg', theme: 'light', dot: 'linear-gradient(135deg,#E2E8F0,#A78BFA)' },
+    { id: 'aurora', name: '极光曜黑', img: './wallpapers/aurora.jpg', theme: 'dark', dot: 'linear-gradient(135deg,#0B1120,#4F8CFF)' },
+    { id: 'anime-cyber', name: '二次元暮光', img: './wallpapers/anime-cyber.jpg', theme: 'dark', dot: 'linear-gradient(135deg,#3B2F7A,#F472B6)' },
+    { id: 'esports-lime', name: '机甲电竞', img: './wallpapers/esports-lime.jpg', theme: 'dark', dot: 'linear-gradient(135deg,#0B1116,#38BDF8)' },
+    { id: 'sunset', name: '日落氛围', img: './wallpapers/sunset.jpg', theme: 'dark', dot: 'linear-gradient(135deg,#9333EA,#FB923C)' },
+    { id: 'anime-sky', name: '二次元晴空', img: './wallpapers/anime-sky.jpg', theme: 'light', dot: 'linear-gradient(135deg,#0284C7,#FDE68A)' },
+    { id: 'minimal', name: '极简陶瓷', img: '', theme: 'light', dot: 'linear-gradient(135deg,#F8F9FB,#E2E8F0)' },
+  ];
+
+  function getWebBackdropCfg() {
+    const mode = localStorage.getItem('kone_web_backdrop_v21') || 'cobalt';
+    const frost = Number(localStorage.getItem('kone_web_frost_v21'));
+    const blur = Number(localStorage.getItem('kone_web_blur_v21'));
+    return {
+      mode,
+      frost: Number.isFinite(frost) && frost >= 30 && frost <= 88 ? frost : 62,
+      blur: Number.isFinite(blur) && blur >= 0 && blur <= 24 ? blur : 5,
+      custom: localStorage.getItem('kone_web_custom_wp') || '',
+    };
+  }
+
+  function applyWebBackdrop() {
+    const cfg = getWebBackdropCfg();
+    let mode = cfg.mode;
+    if (mode === 'custom' && !cfg.custom) mode = 'cobalt';
+    document.documentElement.setAttribute('data-backdrop', mode);
+    document.documentElement.style.setProperty('--glass-frost', (cfg.frost / 100).toFixed(2));
+    document.documentElement.style.setProperty('--wp-blur', `${cfg.blur}px`);
+
+    const layer = document.getElementById('webBgLayer');
+    if (layer) {
+      if (mode === 'custom' && cfg.custom) {
+        layer.style.backgroundImage = `url("${cfg.custom}")`;
+      } else {
+        const p = WEB_WALLPAPERS.find(x => x.id === mode);
+        layer.style.backgroundImage = (p && p.img) ? `url("${p.img}")` : 'none';
+      }
+    }
+    const lbl = document.getElementById('wpCurrentLabel');
+    if (lbl) lbl.textContent = mode === 'custom' ? '自定义壁纸' : (WEB_WALLPAPERS.find(x => x.id === mode)?.name || '液态钴蓝');
+    const clearBtn = document.getElementById('wpClearCustomBtn');
+    if (clearBtn) clearBtn.style.display = cfg.custom ? 'inline-flex' : 'none';
+    const fs = document.getElementById('wpFrostSlider');
+    const fv = document.getElementById('wpFrostVal');
+    if (fs && fv) { fs.value = String(cfg.frost); fv.textContent = `${cfg.frost}%`; }
+    const bs = document.getElementById('wpBlurSlider');
+    const bv = document.getElementById('wpBlurVal');
+    if (bs && bv) { bs.value = String(cfg.blur); bv.textContent = `${cfg.blur}px`; }
+  }
+
+  function renderWebWpPopover() {
+    const grid = document.getElementById('wpThumbGrid');
+    if (!grid) return;
+    const cfg = getWebBackdropCfg();
+    const list = cfg.custom
+      ? [{ id: 'custom', name: '我的壁纸', img: cfg.custom, dot: '' }, ...WEB_WALLPAPERS]
+      : WEB_WALLPAPERS;
+    grid.innerHTML = list.map(p => `
+      <button type="button" class="wp-thumb ${cfg.mode === p.id ? 'active' : ''}" data-wp-id="${esc(p.id)}" style="background-image:${p.img ? `url('${p.img}')` : p.dot}">
+        <span class="wp-thumb-label">${esc(p.name)}</span>
+        <span class="wp-thumb-check">✓</span>
+      </button>
+    `).join('');
+    grid.querySelectorAll('[data-wp-id]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.wpId;
+        localStorage.setItem('kone_web_backdrop_v21', id);
+        const preset = WEB_WALLPAPERS.find(x => x.id === id);
+        if (preset && preset.theme) applyTheme(preset.theme);
+        applyWebBackdrop();
+        renderWebWpPopover();
+        showToast(`已切换外观：${preset ? preset.name : '我的壁纸'}`);
+      };
+    });
+  }
+
   // ==================== INIT & EVENT BINDING ====================
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
@@ -1094,6 +1173,70 @@
   async function init() {
     const savedTheme = localStorage.getItem('kone_web_theme_v2') || 'light';
     applyTheme(savedTheme);
+    applyWebBackdrop();
+
+    // Wallpaper & Liquid Glass Popover wiring
+    const wpBtn = document.getElementById('wpToggleBtn');
+    const wpPop = document.getElementById('wpPopover');
+    if (wpBtn && wpPop) {
+      wpBtn.onclick = (e) => {
+        e.stopPropagation();
+        const open = !wpPop.classList.contains('open');
+        if (open) renderWebWpPopover();
+        wpPop.classList.toggle('open', open);
+        wpPop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      };
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#wpMenuWrap')) {
+          wpPop.classList.remove('open');
+          wpPop.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+    const frostSl = document.getElementById('wpFrostSlider');
+    if (frostSl) {
+      frostSl.oninput = (e) => {
+        localStorage.setItem('kone_web_frost_v21', String(e.target.value));
+        applyWebBackdrop();
+      };
+    }
+    const blurSl = document.getElementById('wpBlurSlider');
+    if (blurSl) {
+      blurSl.oninput = (e) => {
+        localStorage.setItem('kone_web_blur_v21', String(e.target.value));
+        applyWebBackdrop();
+      };
+    }
+    const wpFile = document.getElementById('wpFileInput');
+    if (wpFile) {
+      wpFile.onchange = (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            localStorage.setItem('kone_web_custom_wp', String(r.result || ''));
+            localStorage.setItem('kone_web_backdrop_v21', 'custom');
+            applyWebBackdrop();
+            renderWebWpPopover();
+            showToast('已导入并应用你的专属毛玻璃底图');
+          } catch (_) {
+            showToast('图片文件偏大，请换一张小于 2MB 的图片');
+          }
+        };
+        r.readAsDataURL(f);
+      };
+    }
+    const wpClear = document.getElementById('wpClearCustomBtn');
+    if (wpClear) {
+      wpClear.onclick = () => {
+        localStorage.removeItem('kone_web_custom_wp');
+        localStorage.setItem('kone_web_backdrop_v21', 'cobalt');
+        applyWebBackdrop();
+        renderWebWpPopover();
+        showToast('已清除自定义壁纸');
+      };
+    }
 
     document.getElementById('themeBtn').onclick = () => {
       const cur = document.documentElement.getAttribute('data-theme') || 'light';

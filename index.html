@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div class="web-bg-layer" id="webBgLayer" aria-hidden="true"></div>
+  <div class="web-bg-tint" aria-hidden="true"></div>
   <div class="grid-backdrop" aria-hidden="true"></div>
 
   <!-- Minimal Fixed Navigation Header -->
@@ -41,6 +43,39 @@
           <span>搜索型号或驱动</span>
           <kbd>Ctrl K</kbd>
         </button>
+
+        <div class="wp-menu-wrap" id="wpMenuWrap">
+          <button type="button" class="theme-btn wp-trigger-btn" id="wpToggleBtn" title="切换液态毛玻璃风格 / 底图壁纸" aria-label="外观与毛玻璃风格">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>质感</span>
+          </button>
+          <div class="wp-popover" id="wpPopover" role="menu" aria-hidden="true">
+            <div class="wp-pop-head">
+              <strong>液态毛玻璃 · 外观风格</strong>
+              <span id="wpCurrentLabel">液态钴蓝</span>
+            </div>
+            <div class="wp-grid" id="wpThumbGrid"></div>
+            <div class="wp-sliders">
+              <div class="wp-slider-row">
+                <span>毛玻璃浓淡</span>
+                <input type="range" id="wpFrostSlider" min="30" max="88" value="62" />
+                <span class="mono" id="wpFrostVal">62%</span>
+              </div>
+              <div class="wp-slider-row">
+                <span>底图虚化度</span>
+                <input type="range" id="wpBlurSlider" min="0" max="24" value="5" />
+                <span class="mono" id="wpBlurVal">5px</span>
+              </div>
+            </div>
+            <div class="wp-pop-foot">
+              <label class="btn btn-primary btn-sm" style="flex:1;cursor:pointer">
+                ＋ 导入我的壁纸
+                <input type="file" id="wpFileInput" accept="image/png,image/jpeg,image/webp" style="display:none" />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="wpClearCustomBtn" style="display:none">清除</button>
+            </div>
+          </div>
+        </div>
 
         <button type="button" class="theme-btn" id="themeBtn" title="切换浅色陶瓷白 / 深色黑曜石" aria-label="切换外观主题">
           <span id="themeIcon">☾</span>
