@@ -62,10 +62,10 @@
       status: '已绑定本地客户端', detail: '50mm 石墨烯单元 · EQ 直调', conn: '无线接收器在线',
     },
     {
-      brandId: 'focusrite', brand: '富克斯特 Focusrite', model: 'Scarlett 2i2 4th Gen', kind: 'soundcard',
-      img: './featured/soundcard.png', driver: 'Focusrite Control 2', driverType: 'client',
-      url: 'https://downloads.focusrite.com/focusrite',
-      status: '专业驱动已匹配', detail: '24bit/192kHz · 独立耳放', conn: 'USB-C 桌面声卡',
+      brandId: 'creative', brand: '创新 Creative', model: 'Sound Blaster G6', kind: 'soundcard',
+      img: './featured/soundcard.png', driver: 'Creative App', driverType: 'client',
+      url: 'https://cn.creative.com/support/downloads',
+      status: '官方驱动已匹配', detail: '32bit/384kHz · FPS 听声辨位耳放', conn: 'USB 桌面声卡',
     },
     {
       brandId: 'shure', brand: '舒尔 Shure', model: 'SM7B', kind: 'microphone',
