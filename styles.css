@@ -30,8 +30,8 @@
   --shadow-md: 0 20px 50px rgba(0, 0, 0, 0.48), var(--glass-rim);
   --shadow-lg: 0 40px 100px rgba(0, 0, 0, 0.76), var(--glass-rim);
 
-  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Microsoft YaHei UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 
 /* Apple Studio Pure Light Theme */
@@ -150,9 +150,26 @@ body {
 .brand-svg .logo-accent { fill: var(--accent); }
 .brand-word {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.025em;
+  line-height: 1;
 }
+.brand-vsep {
+  width: 1px;
+  height: 12px;
+  background: var(--border-strong);
+  margin: 0 -2px;
+  opacity: 0.78;
+  transform: translateY(-0.5px);
+}
+.brand-cn-svg {
+  height: 13.5px;
+  width: auto;
+  display: block;
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.wb-cn-svg { height: 11px; width: auto; display: block; color: var(--ink); margin-left: 1px; }
 
 .site-nav {
   display: inline-flex;
@@ -634,8 +651,8 @@ body {
 
 .apple-shelf {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 10px;
 }
 .shelf-item {
   display: flex;
@@ -993,6 +1010,103 @@ body {
 .footer-col h4 { margin: 0 0 14px; font-size: 13px; font-weight: 600; }
 .footer-col a { display: block; margin-bottom: 10px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
 .footer-col a:hover { color: var(--ink); }
+.footer-legal-bar {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.footer-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.footer-legal-links a {
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.footer-legal-links a:hover { color: var(--ink-2); }
+.legal-dot { opacity: 0.45; }
+
+/* Minimal Topbar Player Avatar & Popover */
+.web-avatar-btn {
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.web-avatar-btn:hover { transform: scale(1.06); border-color: var(--accent-border); }
+.web-avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.web-avatar-init { font-size: 12px; font-weight: 800; }
+.profile-popover { width: 320px; }
+.web-pp-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.web-pp-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.web-pp-circle img { width: 100%; height: 100%; object-fit: cover; }
+.web-pp-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+.web-pp-hint { margin: 2px 0 0; font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+.web-pp-hint strong { color: var(--ink); font-weight: 700; }
+.web-pp-badges {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.web-pp-badge {
+  aspect-ratio: 1;
+  padding: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg-soft);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.web-pp-badge:hover { transform: scale(1.1); border-color: var(--accent); }
+.web-pp-badge.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(94, 158, 255, 0.35); }
+.web-pp-badge img { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; }
+.wb-vsep { height: 10px; margin: 0 2px; }
 
 .cmd-backdrop, .drawer-backdrop {
   position: fixed;

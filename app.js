@@ -1,12 +1,23 @@
-// K ONE Web V3.0 · Linear × Raycast × Apple Mac Flagship Engine
-// Zero-Millisecond Pre-Seeded Hero & 9-Category Hardware Shelf + 746-Model Cloud Catalog + Optional Liquid Glass Wallpapers
+// K ONE 瞬驱 Web V3.1 · Linear × Raycast × Apple Mac Flagship Engine
+// Zero-Millisecond Pre-Seeded Hero & 11-Category Hardware Shelf + 806-Model Cloud Catalog + Optional Liquid Glass Wallpapers
 
 (function () {
-  const CDN_PRIMARY = 'https://cdn.jsdelivr.net/gh/sky273634-code/k-one-assets@main';
-  const CDN_FALLBACK = 'https://ghfast.top/https://raw.githubusercontent.com/sky273634-code/k-one-assets/main';
+  const SITE_CFG = window.KONE_SITE_CONFIG || {};
+  const ON_PROD_DOMAIN = /(^|\.)k-one\.top$/i.test(location.hostname || '');
+  const USE_CHINA_CDN = Boolean(SITE_CFG.chinaCdnEnabled || ON_PROD_DOMAIN);
+  const CHINA_CDN = String(SITE_CFG.chinaCdnUrl || 'https://cdn.k-one.top').replace(/\/+$/, '');
+  const FALLBACK_CDNS = Array.isArray(SITE_CFG.fallbackCdns) && SITE_CFG.fallbackCdns.length
+    ? SITE_CFG.fallbackCdns.map(u => String(u || '').replace(/\/+$/, '')).filter(Boolean)
+    : [
+        'https://cdn.jsdelivr.net/gh/sky273634-code/k-one-assets@main',
+        'https://ghfast.top/https://raw.githubusercontent.com/sky273634-code/k-one-assets/main',
+      ];
+  const CDN_CHAIN = USE_CHINA_CDN ? [CHINA_CDN, ...FALLBACK_CDNS] : [...FALLBACK_CDNS];
+  const CDN_PRIMARY = CDN_CHAIN[0];
+  const CDN_FALLBACK = CDN_CHAIN[1] || CDN_CHAIN[0];
 
-  const DEFAULT_KIND_ORDER = ['mouse', 'keyboard', 'headset', 'mousepad', 'monitor', 'soundcard', 'microphone', 'speaker', 'controller'];
-  const KIND_ORDER_KEY = 'kone_web_kind_order_v2';
+  const DEFAULT_KIND_ORDER = ['mouse', 'keyboard', 'headset', 'mousepad', 'monitor', 'soundcard', 'microphone', 'speaker', 'controller', 'chair', 'monitor_arm'];
+  const KIND_ORDER_KEY = 'kone_web_kind_order_v3';
 
   function loadWebKindOrder() {
     try {
@@ -38,7 +49,8 @@
 
   const KIND_LABELS = {
     mouse: '鼠标', keyboard: '键盘', headset: '耳机', mousepad: '鼠标垫',
-    monitor: '显示器', soundcard: '声卡', microphone: '麦克风', speaker: '音箱', controller: '手柄',
+    monitor: '显示器', soundcard: '声卡', microphone: '麦克风', speaker: '音箱',
+    controller: '手柄', chair: '电竞椅', monitor_arm: '机械臂支架',
   };
 
   // Pre-seeded 0ms Local Studio Showcase Items (NEVER shows a blank white frame!)
@@ -85,13 +97,29 @@
     mouse: { img: './featured/mouse.png', cnt: 259 },
     keyboard: { img: './featured/keyboard.png', cnt: 153 },
     headset: { img: './featured/headset.png', cnt: 60 },
-    mousepad: { img: './featured/mousepad.png', cnt: 66 },
+    mousepad: { img: './featured/mousepad.png', cnt: 82 },
     monitor: { img: './featured/monitor.png', cnt: 78 },
     soundcard: { img: './featured/soundcard.png', cnt: 35 },
-    microphone: { img: './featured/microphone.png', cnt: 30 },
-    speaker: { img: './featured/speaker.png', cnt: 30 },
+    microphone: { img: './featured/microphone.png', cnt: 35 },
+    speaker: { img: './featured/speaker.png', cnt: 25 },
     controller: { img: './featured/controller.png', cnt: 35 },
+    chair: { img: './featured/chair.png', cnt: 24 },
+    monitor_arm: { img: './featured/monitor_arm.png', cnt: 20 },
   };
+
+  function svgAvatarUri(svg) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+  }
+  const WEB_GEEK_BADGES = [
+    { id: 'bolt', name: '瞬驱黑金闪电', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141926"/><stop offset="100%" stop-color="#07090F"/></linearGradient><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs><rect width="128" height="128" rx="64" fill="url(#g1)"/><circle cx="64" cy="64" r="56" fill="none" stroke="#5E9EFF" stroke-opacity=".28" stroke-width="2"/><path d="M74 24 38 70h24l-8 34 36-46H66l8-34z" fill="url(#b1)"/></svg>`) },
+    { id: 'crosshair', name: 'FPS 战术准星', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><radialGradient id="g2" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#0F2622"/><stop offset="100%" stop-color="#070B0E"/></radialGradient></defs><rect width="128" height="128" rx="64" fill="url(#g2)"/><circle cx="64" cy="64" r="34" fill="none" stroke="#34D399" stroke-width="3.5" stroke-opacity=".85"/><circle cx="64" cy="64" r="5" fill="#6EE7B7"/><path d="M64 18v22M64 88v22M18 64h22M88 64h22" stroke="#34D399" stroke-width="4" stroke-linecap="round"/></svg>`) },
+    { id: 'keycap', name: '磁轴键帽 HE', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#090A14"/></linearGradient></defs><rect width="128" height="128" rx="64" fill="url(#g3)"/><rect x="28" y="30" width="72" height="68" rx="16" fill="#1E293B" stroke="#818CF8" stroke-width="3"/><rect x="36" y="36" width="56" height="48" rx="10" fill="#0F172A" stroke="#A5B4FC" stroke-opacity=".45" stroke-width="1.5"/><text x="64" y="68" text-anchor="middle" fill="#E0E7FF" font-family="Segoe UI,sans-serif" font-weight="800" font-size="24" letter-spacing="1">HE</text></svg>`) },
+    { id: 'wave', name: 'Hi-Fi 声浪', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2E1065"/><stop offset="100%" stop-color="#0A0716"/></linearGradient></defs><rect width="128" height="128" rx="64" fill="url(#g4)"/><g fill="#C084FC"><rect x="30" y="54" width="8" height="20" rx="4"/><rect x="45" y="38" width="8" height="52" rx="4"/><rect x="60" y="26" width="8" height="76" rx="4" fill="#F0ABFC"/><rect x="75" y="42" width="8" height="44" rx="4"/><rect x="90" y="52" width="8" height="24" rx="4"/></g></svg>`) },
+    { id: 'cat', name: '赛博机甲猫', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B0764"/><stop offset="100%" stop-color="#0C0A18"/></linearGradient></defs><rect width="128" height="128" rx="64" fill="url(#g5)"/><path d="M32 42 46 54h36l14-12v44c0 14-14 22-32 22s-32-8-32-22V42z" fill="#181826" stroke="#F472B6" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="64" width="14" height="6" rx="3" fill="#38BDF8"/><rect x="70" y="64" width="14" height="6" rx="3" fill="#38BDF8"/><path d="M58 82h12" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/></svg>`) },
+    { id: 'hex', name: '超轻碳纤蜂窝', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="64" fill="#111317"/><g fill="none" stroke="#E2E8F0" stroke-width="2.5" stroke-opacity=".8"><polygon points="64,26 86,39 86,64 64,77 42,64 42,39"/><polygon points="42,64 64,77 64,102 42,115 20,102 20,77" stroke-opacity=".35"/><polygon points="86,64 108,77 108,102 86,115 64,102 64,77" stroke-opacity=".35"/></g><circle cx="64" cy="52" r="7" fill="#F8FAFC"/></svg>`) },
+    { id: 'silver', name: '白昼钛银', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D4D8E1"/></linearGradient></defs><rect width="128" height="128" rx="64" fill="url(#g7)"/><circle cx="64" cy="64" r="52" fill="none" stroke="#18181B" stroke-opacity=".12" stroke-width="2"/><path d="M46 36h11v24l22-24h14L69 62l26 30H80L57 65v27H46V36z" fill="#0F172A"/></svg>`) },
+    { id: 'apex', name: '极速烈焰', src: svgAvatarUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#291216"/><stop offset="100%" stop-color="#0B090C"/></linearGradient><linearGradient id="b8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#F97316"/></linearGradient></defs><rect width="128" height="128" rx="64" fill="url(#g8)"/><path d="M64 26 98 88H80L64 58 48 88H30L64 26z" fill="url(#b8)"/><rect x="52" y="88" width="24" height="8" rx="4" fill="#FDBA74"/></svg>`) },
+  ];
 
   const QUICK_BRANDS = [
     { name: 'ATK / VXE', driver: 'ATK HUB · 网页驱动', url: 'https://hub.atkgear.com/' },
@@ -196,6 +224,8 @@
     pageSize: 32,
     pickedSlugs: [],
     playerHandle: '@K ONE 外设玩家',
+    playerAvatar: '',
+    playerQq: '',
     cardTitle: 'MY DESK SETUP',
     gameId: 'valorant',
     dpi: 800,
@@ -227,14 +257,20 @@
   }
   function imgUrlsForItem(item) {
     const slug = computeSlug(item.brandId, item.model);
+    const localPlaceholder = item.kind === 'mousepad'
+      ? './featured/mousepad-pending.png'
+      : `./featured/${item.kind || 'mouse'}.png`;
+    if (Array.isArray(appState.imageSlugs) && appState.imageSlugs.length > 0 && !appState.imageSlugs.includes(slug)) {
+      return { primary: localPlaceholder, fallback: localPlaceholder, slug };
+    }
     return {
       primary: `${appState.activeCdn}/images/${slug}.png`,
-      fallback: `${CDN_FALLBACK}/images/${slug}.png`,
+      fallback: localPlaceholder,
       slug,
     };
   }
   function getDriverMeta(item) {
-    if (item.kind === 'mousepad') return { type: 'passive', label: '物理免驱', url: '', name: '物理免驱' };
+    if (item.kind === 'mousepad' || item.kind === 'chair' || item.kind === 'monitor_arm') return { type: 'passive', label: '物理免驱', url: '', name: '物理免驱' };
     const b = BRAND_DRIVERS[item.brandId];
     if (b && b.web && item.kind !== 'headset' && item.kind !== 'monitor') {
       return { type: 'web', label: '⚡ 网页驱动 ↗', url: b.web, name: b.driver };
@@ -460,28 +496,73 @@
     `).join('');
   }
 
-  // ==================== CLOUD CATALOG LOADER ====================
+  // ==================== CLOUD CATALOG LOADER (CHINA CDN PRIORITY + FAST FAILOVER) ====================
+  async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const r = await fetch(url, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (_) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
   async function loadCloudCatalog() {
-    const urls = [
-      `${CDN_PRIMARY}/catalog.json`,
-      `${CDN_FALLBACK}/catalog.json`,
-      '../K-ONE-Assets/catalog.json',
-    ];
-    for (const u of urls) {
-      try {
-        const r = await fetch(u, { cache: 'no-cache' });
-        if (!r.ok) continue;
-        const data = await r.json();
-        if (data && Array.isArray(data.items) && data.items.length > 0) {
-          appState.catalog = data.items;
-          if (u.startsWith('..')) appState.activeCdn = '../K-ONE-Assets';
-          else if (u.includes('ghfast.top')) appState.activeCdn = CDN_FALLBACK;
-          else appState.activeCdn = CDN_PRIMARY;
-          return true;
-        }
-      } catch (_) {}
+    const bases = [...CDN_CHAIN, '../K-ONE-Assets'];
+    for (const base of bases) {
+      const data = await fetchJsonWithTimeout(`${base}/catalog.json`, base.includes('k-one.top') ? 3500 : 5000);
+      if (data && Array.isArray(data.items) && data.items.length > 0) {
+        appState.catalog = data.items;
+        appState.imageSlugs = Array.isArray(data.imageSlugs) ? data.imageSlugs : [];
+        appState.activeCdn = base;
+        return true;
+      }
     }
     return false;
+  }
+
+  function applySiteConfigToDom() {
+    const dlBtn = document.getElementById('dlPrimaryBtn');
+    const dlLabel = document.getElementById('dlPrimaryLabel');
+    const dlSub = document.getElementById('dlSpecSub');
+    if (dlBtn) {
+      const href = USE_CHINA_CDN
+        ? (SITE_CFG.chinaDownloadUrl || 'https://cdn.k-one.top/downloads/K-ONE-Setup.exe')
+        : (SITE_CFG.fallbackDownloadUrl || 'https://github.com/sky273634-code/k-one-desktop');
+      dlBtn.href = href;
+      if (USE_CHINA_CDN) {
+        dlBtn.removeAttribute('target');
+        dlBtn.setAttribute('download', 'K-ONE-Setup.exe');
+      }
+    }
+    if (dlLabel && USE_CHINA_CDN) {
+      dlLabel.textContent = `极速下载 Windows 版 (${SITE_CFG.desktopVersion || 'v1.0.0'})`;
+    }
+    if (dlSub && SITE_CFG.desktopSizeLabel) {
+      dlSub.textContent = `仅 ${SITE_CFG.desktopSizeLabel} 原生 Rust + WebView2 轻量客户端 · 纯净克制 · 断网秒开 ${appState.catalog.length || 806} 款图库。`;
+    }
+
+    const legalLinks = document.getElementById('footerLegalLinks');
+    if (legalLinks) {
+      const parts = [];
+      const icp = String(SITE_CFG.icpNumber || '').trim();
+      const psb = String(SITE_CFG.psbNumber || '').trim();
+      const psbCode = String(SITE_CFG.psbCode || '').trim();
+      if (icp) {
+        parts.push(`<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${esc(icp)}</a>`);
+      }
+      if (psb) {
+        const psbHref = psbCode
+          ? `https://beian.mps.gov.cn/#/query/webSearch?code=${encodeURIComponent(psbCode)}`
+          : 'https://beian.mps.gov.cn/';
+        parts.push(`<a href="${psbHref}" target="_blank" rel="noopener noreferrer">${esc(psb)}</a>`);
+      }
+      legalLinks.innerHTML = parts.join('<span class="legal-dot">·</span>');
+    }
   }
 
   // ==================== VIEW 2: GEAR LIBRARY ====================
@@ -519,7 +600,7 @@
 
     if (statsMeta && appState.catalog.length) {
       const brands = new Set(appState.catalog.map(i => i.brandId || i.brand)).size;
-      statsMeta.textContent = `${appState.catalog.length} 个型号 · ${brands} 个品牌 · 9 大核心品类`;
+      statsMeta.textContent = `${appState.catalog.length} 个型号 · ${brands} 个品牌 · ${DEFAULT_KIND_ORDER.length} 大桌面品类`;
     }
     if (meta) {
       meta.innerHTML = isKindOrderCustom()
@@ -595,7 +676,7 @@
     if (countEl) countEl.textContent = `${list.length} 个型号`;
 
     if (!list.length) {
-      grid.innerHTML = `<div class="loading-box">${appState.catalog.length ? '未找到匹配外设，试试换个关键词。' : '正在加载云端 746 款外设库…'}</div>`;
+      grid.innerHTML = `<div class="loading-box">${appState.catalog.length ? '未找到匹配外设，试试换个关键词。' : '正在加载云端 806 款外设库…'}</div>`;
       if (moreBar) moreBar.style.display = 'none';
       return;
     }
@@ -892,8 +973,8 @@
 
     const pad = 82;
     ctx.fillStyle = ink1;
-    ctx.font = '700 32px Inter, sans-serif';
-    ctx.fillText('K ONE  ·  外设工作台', pad, 108);
+    ctx.font = '700 32px Inter, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText('K ONE 瞬驱  ·  外设工作台', pad, 108);
     ctx.textAlign = 'right';
     ctx.fillStyle = ink2;
     ctx.font = '500 24px "JetBrains Mono", monospace';
@@ -957,20 +1038,204 @@
       ctx.fillText((it.tags || '').slice(0, 26), x + 32, y + cardH - 24);
     });
 
-    ctx.fillStyle = ink1; ctx.font = '600 30px "Noto Sans SC", sans-serif';
-    ctx.fillText(appState.playerHandle || '@K ONE 外设玩家', pad, H - 72);
-    ctx.textAlign = 'right'; ctx.fillStyle = ink2; ctx.font = '500 22px Inter, "Noto Sans SC", sans-serif';
-    ctx.fillText('K ONE 外设工作台 · 所有外设，一个入口', W - pad, H - 72);
+    let footTextX = pad;
+    if (appState.playerAvatar) {
+      const avImg = await loadCorsImage(appState.playerAvatar, '');
+      if (avImg) {
+        const avSz = 56;
+        const avY = H - 72 - avSz * 0.66;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pad + avSz / 2, avY + avSz / 2, avSz / 2, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(avImg, pad, avY, avSz, avSz);
+        ctx.restore();
+        footTextX = pad + avSz + 18;
+      }
+    }
+    ctx.fillStyle = ink1; ctx.font = '600 30px "Noto Sans SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(appState.playerHandle || '@K ONE 外设玩家', footTextX, H - 72);
+    ctx.textAlign = 'right'; ctx.fillStyle = ink2; ctx.font = '500 22px Inter, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText('K ONE 瞬驱外设工作台 · 所有外设，一个入口', W - pad, H - 72);
     ctx.textAlign = 'left';
+  }
+
+  // ==================== WEB PLAYER PROFILE (LOCAL AVATAR + 1-CLICK QQ AVATAR + PORTABLE BACKUP) ====================
+  const WEB_PROF_KEY = 'kone_player_profile_v1';
+  function loadWebProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WEB_PROF_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (saved.nickname) appState.playerHandle = saved.nickname;
+        if (saved.avatarData) appState.playerAvatar = saved.avatarData;
+        if (saved.qq) appState.playerQq = saved.qq;
+      }
+    } catch (_) {}
+  }
+  function saveWebProfile() {
+    try {
+      localStorage.setItem(WEB_PROF_KEY, JSON.stringify({
+        nickname: appState.playerHandle,
+        avatarData: appState.playerAvatar,
+        qq: appState.playerQq,
+        updatedAt: new Date().toISOString(),
+      }));
+    } catch (_) {}
+    renderWebProfileUI();
+    if (appState.route === 'studio') renderWebPoster();
+  }
+  function renderWebProfileUI() {
+    const btn = document.getElementById('webProfileBtn');
+    const prev = document.getElementById('webPpPreview');
+    const clr = document.getElementById('webPpClearAv');
+    const nickInp = document.getElementById('webPpNick');
+    const qqInp = document.getElementById('webPpQq');
+    const initCh = (String(appState.playerHandle || 'K').replace(/^@+/, '').trim()[0] || 'K').toUpperCase();
+    const imgHtml = appState.playerAvatar ? `<img src="${esc(appState.playerAvatar)}" alt="头像" />` : `<span class="web-avatar-init">${esc(initCh)}</span>`;
+    if (btn) {
+      btn.innerHTML = imgHtml;
+      btn.title = `${appState.playerHandle || '我的玩家名片'} · 点击设置专属头像与档案`;
+    }
+    if (prev) prev.innerHTML = imgHtml;
+    if (clr) clr.style.display = appState.playerAvatar ? 'inline-flex' : 'none';
+    if (nickInp && document.activeElement !== nickInp) nickInp.value = appState.playerHandle || '';
+    if (qqInp && document.activeElement !== qqInp) qqInp.value = appState.playerQq || '';
+    const badgesEl = document.getElementById('webPpBadges');
+    if (badgesEl) {
+      badgesEl.innerHTML = WEB_GEEK_BADGES.map(b => `
+        <button type="button" class="web-pp-badge ${appState.playerAvatar === b.src ? 'active' : ''}" data-web-badge="${b.id}" title="${esc(b.name)}">
+          <img src="${b.src}" alt="${esc(b.name)}" />
+        </button>
+      `).join('');
+      badgesEl.querySelectorAll('[data-web-badge]').forEach(el => {
+        el.onclick = () => {
+          const found = WEB_GEEK_BADGES.find(x => x.id === el.dataset.webBadge);
+          if (!found) return;
+          appState.playerAvatar = found.src;
+          saveWebProfile();
+          showToast(`已切换预设徽章「${found.name}」`);
+        };
+      });
+    }
   }
 
   // ==================== INIT ====================
   async function init() {
+    loadWebProfile();
+    applySiteConfigToDom();
     applyAppearance();
+    renderWebProfileUI();
     renderHeroWorkbench();   // 0ms immediate render! NEVER blank!
     renderAppleShelf();      // 0ms immediate render!
     renderBrandStrip();
     renderConverter();
+
+    // Player Profile popover
+    const profBtn = document.getElementById('webProfileBtn');
+    const profPop = document.getElementById('webProfilePopover');
+    if (profBtn && profPop) {
+      profBtn.onclick = (e) => {
+        e.stopPropagation();
+        const open = !profPop.classList.contains('open');
+        if (open) renderWebProfileUI();
+        profPop.classList.toggle('open', open);
+        profPop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      };
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#profileMenuWrap')) { profPop.classList.remove('open'); profPop.setAttribute('aria-hidden', 'true'); }
+      });
+    }
+    const webPpNick = document.getElementById('webPpNick');
+    if (webPpNick) webPpNick.oninput = (e) => { appState.playerHandle = e.target.value; saveWebProfile(); };
+    const webPpFile = document.getElementById('webPpFileInput');
+    const applyAvatarBlob = (dataUrl, toastText) => {
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement('canvas'); c.width = 240; c.height = 240;
+        const sc = Math.max(240 / im.width, 240 / im.height);
+        c.getContext('2d').drawImage(im, (240 - im.width * sc) / 2, (240 - im.height * sc) / 2, im.width * sc, im.height * sc);
+        appState.playerAvatar = c.toDataURL('image/jpeg', 0.9);
+        saveWebProfile(); showToast(toastText || '专属头像已全局同步');
+      };
+      im.src = String(dataUrl || '');
+    };
+    if (webPpFile) {
+      webPpFile.onchange = (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => applyAvatarBlob(r.result, '专属头像已全局同步');
+        r.readAsDataURL(f);
+        e.target.value = '';
+      };
+    }
+    window.addEventListener('paste', (e) => {
+      if (!profPop || !profPop.classList.contains('open')) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (!f) continue;
+          e.preventDefault();
+          const r = new FileReader();
+          r.onload = () => applyAvatarBlob(r.result, '已从剪贴板秒贴微信/抖音头像！');
+          r.readAsDataURL(f);
+          return;
+        }
+      }
+    });
+    const webPpClear = document.getElementById('webPpClearAv');
+    if (webPpClear) webPpClear.onclick = () => { appState.playerAvatar = ''; saveWebProfile(); showToast('已恢复默认字母头像'); };
+    const webPpFetch = document.getElementById('webPpFetchQq');
+    if (webPpFetch) {
+      webPpFetch.onclick = () => {
+        const qq = (document.getElementById('webPpQq')?.value || '').replace(/[^\d]/g, '').trim();
+        if (qq.length < 5) { showToast('请输入至少 5 位数字 QQ 号'); return; }
+        appState.playerQq = qq;
+        appState.playerAvatar = `https://q1.qlogo.cn/g?b=qq&nk=${encodeURIComponent(qq)}&s=640`;
+        saveWebProfile(); showToast('已拉取 QQ 高清头像');
+      };
+    }
+    const webPpExport = document.getElementById('webPpExport');
+    if (webPpExport) {
+      webPpExport.onclick = () => {
+        const payload = {
+          schema: 'kone-portable-profile-v1',
+          app: 'K ONE 瞬驱 Web',
+          exportedAt: new Date().toISOString(),
+          profile: { nickname: appState.playerHandle, qq: appState.playerQq, avatarData: appState.playerAvatar },
+          pickedSlugs: appState.pickedSlugs,
+          sens: { gameId: appState.gameId, dpi: appState.dpi, sens: appState.sens },
+        };
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+        a.download = `K-ONE-档案-${new Date().toISOString().slice(0, 10)}.kone.json`;
+        a.click();
+        showToast('已导出可迁移档案 (.kone.json)');
+      };
+    }
+    const webPpImport = document.getElementById('webPpImport');
+    if (webPpImport) {
+      webPpImport.onchange = (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const d = JSON.parse(String(r.result || '{}'));
+            if (d.profile) {
+              if (d.profile.nickname) appState.playerHandle = d.profile.nickname;
+              if (d.profile.avatarData) appState.playerAvatar = d.profile.avatarData;
+              if (d.profile.qq) appState.playerQq = d.profile.qq;
+            }
+            if (Array.isArray(d.pickedSlugs)) appState.pickedSlugs = d.pickedSlugs.slice(0, 6);
+            saveWebProfile(); updateLoadoutBadge(); renderGearGrid();
+            showToast('已导入 K ONE 档案，头像与配置同步成功！');
+          } catch (_) { showToast('档案文件解析失败'); }
+        };
+        r.readAsText(f, 'utf-8');
+        e.target.value = '';
+      };
+    }
 
     // Appearance popover
     const wpBtn = document.getElementById('wpToggleBtn');
@@ -1052,9 +1317,22 @@
     const initHash = location.hash.replace(/^#/, '');
     if (VALID_VIEWS.includes(initHash)) navigateTo(initHash, false);
 
-    // Hydrate full 746-model catalog in background without ever blocking the Hero!
+    // Hydrate full 806-model catalog in background without ever blocking the Hero!
     const ok = await loadCloudCatalog();
     if (ok) {
+      const total = appState.catalog.length;
+      const heroBtn = document.getElementById('heroGoLibraryBtn');
+      if (heroBtn) heroBtn.textContent = `探索 ${total} 款外设库`;
+      const wbTab = document.getElementById('wbLibTabCount');
+      if (wbTab) wbTab.textContent = `外设库 · ${total}`;
+      const mfCnt = document.getElementById('manifestoCountVal');
+      if (mfCnt) mfCnt.textContent = `${total}+`;
+      const ftLink = document.getElementById('footerLibLink');
+      if (ftLink) ftLink.textContent = `${total} 款外设库`;
+      const dlSub = document.getElementById('dlSpecSub');
+      if (dlSub && SITE_CFG.desktopSizeLabel) {
+        dlSub.textContent = `仅 ${SITE_CFG.desktopSizeLabel} 原生 Rust + WebView2 轻量客户端 · 纯净克制 · 断网秒开 ${total} 款图库。`;
+      }
       renderAppleShelf();
       renderKindRail();
       renderGearGrid();
