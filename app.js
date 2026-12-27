@@ -5,6 +5,45 @@
   const SITE_CFG = window.KONE_SITE_CONFIG || {};
   const ON_PROD_DOMAIN = /(^|\.)k-one\.top$/i.test(location.hostname || '');
   const USE_CHINA_CDN = Boolean(SITE_CFG.chinaCdnEnabled || ON_PROD_DOMAIN);
+  const USE_ANALYTICS = Boolean(SITE_CFG.analyticsEnabled || ON_PROD_DOMAIN);
+  const ANALYTICS_URL = String(SITE_CFG.analyticsUrl || 'https://api.k-one.top/ping').trim();
+  const WEB_ANON_CID_KEY = 'kone_web_anon_cid_v1';
+
+  function getWebAnonCid() {
+    let id = '';
+    try { id = localStorage.getItem(WEB_ANON_CID_KEY) || ''; } catch (_) {}
+    if (!id) {
+      id = 'w_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem(WEB_ANON_CID_KEY, id); } catch (_) {}
+    }
+    return id;
+  }
+  function sendWebTelemetry(ev, meta) {
+    if (!USE_ANALYTICS || !ANALYTICS_URL) return;
+    try {
+      const payload = JSON.stringify({
+        app: 'web',
+        cid: getWebAnonCid(),
+        ev: ev || 'visit',
+        meta: meta && typeof meta === 'object' ? meta : undefined,
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(ANALYTICS_URL, new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch(ANALYTICS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function isWirelessCharging(item) {
+    if (!item) return false;
+    const chargeable = item.kind === 'mouse' || item.kind === 'keyboard' || item.kind === 'headset' || item.kind === 'controller';
+    if (!chargeable) return false;
+    if (item.charging === 'wireless') return true;
+    if (item.charging === 'wired' || item.charging === 'usb-c') return false;
+    const hay = `${item.tags || ''} ${JSON.stringify(item.specs || {})}`.toLowerCase();
+    return /无线充|磁吸底座|充电底座|powerplay|无线底座/.test(hay);
+  }
   const CHINA_CDN = String(SITE_CFG.chinaCdnUrl || 'https://cdn.k-one.top').replace(/\/+$/, '');
   const FALLBACK_CDNS = Array.isArray(SITE_CFG.fallbackCdns) && SITE_CFG.fallbackCdns.length
     ? SITE_CFG.fallbackCdns.map(u => String(u || '').replace(/\/+$/, '')).filter(Boolean)
@@ -585,11 +624,11 @@
     const idx = appState.pickedSlugs.indexOf(slug);
     if (idx >= 0) {
       appState.pickedSlugs.splice(idx, 1);
-      showToast(`已从桌搭名片移除「${modelName}」`);
+      showToast(`已从外设卡移除「${modelName}」`);
     } else {
-      if (appState.pickedSlugs.length >= 6) { showToast('单张名片最多精选 6 件外设'); return; }
+      if (appState.pickedSlugs.length >= 6) { showToast('单张外设卡最多精选 6 件外设'); return; }
       appState.pickedSlugs.push(slug);
-      showToast(`已加入「${modelName}」到在线桌搭名片`);
+      showToast(`已加入「${modelName}」到在线外设卡`);
     }
     updateLoadoutBadge();
     renderGearGrid();
@@ -693,10 +732,12 @@
       const u = imgUrlsForItem(item);
       const drv = getDriverMeta(item);
       const picked = appState.pickedSlugs.includes(u.slug);
+      const isWireless = isWirelessCharging(item);
       const dots = (item.colors || ['#18181B', '#F4F4F5']).slice(0, 4).map(c => `<i style="background:${esc(c)}"></i>`).join('');
       return `
         <article class="gear-card ${picked ? 'picked' : ''}" data-card-idx="${idx}">
           <div class="gear-thumb">
+            ${isWireless ? `<span class="wireless-charge-pill" title="支持无线充电 / 磁吸充电底座">⚡ 无线充</span>` : ''}
             <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="${esc(item.model)}" loading="lazy" />
             <button type="button" class="pick-fab ${picked ? 'active' : ''}" data-pick-slug="${esc(u.slug)}" data-pick-name="${esc(item.model)}">${picked ? '✓' : '＋'}</button>
           </div>
@@ -737,11 +778,13 @@
     const u = imgUrlsForItem(item);
     const drv = getDriverMeta(item);
     const picked = appState.pickedSlugs.includes(u.slug);
+    const isWireless = isWirelessCharging(item);
+    sendWebTelemetry('gear', { brand: item.brand, model: item.model });
 
     drawer.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         <div>
-          <span style="font-size:12px;color:var(--ink-3)">${esc(item.brand)} · ${esc(KIND_LABELS[item.kind])}</span>
+          <span style="font-size:12px;color:var(--ink-3)">${esc(item.brand)} · ${esc(KIND_LABELS[item.kind])}${isWireless ? ' · <strong style="color:#34D399">⚡ 支持无线充电</strong>' : ''}</span>
           <h2 style="margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-0.025em">${esc(item.model)}</h2>
           ${item.alias ? `<div style="margin-top:4px;font-size:12px;color:var(--ink-3)">别称：${esc(item.alias)}</div>` : ''}
         </div>
@@ -759,7 +802,7 @@
         </div>
       </div>
       <button type="button" class="pill-btn ${picked ? 'pill-outline' : 'pill-primary'} pill-md" style="width:100%" id="drawerPickBtn">
-        ${picked ? '✓ 已加入桌搭名片（点击移除）' : '＋ 加入我的在线桌搭名片'}
+        ${picked ? '✓ 已加入外设卡（点击移除）' : '＋ 加入我的在线外设卡'}
       </button>
     `;
     bd.classList.add('open');
@@ -1039,7 +1082,7 @@
 
       <div class="studio-pro-upsell" id="webStudioUpsell">
         <div class="studio-pro-head">
-          <strong>⚡ 想要更强大的自定义晒图与自动识别？试试 K ONE 瞬驱客户端</strong>
+          <strong>⚡ 想要更强大的自定义外设卡与自动识别？试试 K ONE 瞬驱客户端</strong>
         </div>
         <div class="studio-pro-perks">
           <span>✦ 2160×2880（2.5K 视网膜）四比例超清导出</span>
@@ -1104,6 +1147,7 @@
         if (!blob) return;
         try {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          sendWebTelemetry('card');
           showToast('已复制 3:4 原图到剪贴板，去微信/抖音直接粘贴即可！');
         } catch (_) { showToast('复制受浏览器权限限制，请点右侧保存高清 PNG'); }
       }, 'image/png');
@@ -1111,10 +1155,11 @@
     document.getElementById('wpDownloadBtn').onclick = () => {
       try {
         const a = document.createElement('a');
-        a.download = `K-ONE-DeskCard-${new Date().toISOString().slice(0, 10)}.png`;
+        a.download = `K-ONE-外设卡-${new Date().toISOString().slice(0, 10)}.png`;
         a.href = canvas.toDataURL('image/png', 1.0);
         a.click();
-        showToast('已开始下载 1620×2160 高清桌搭名片');
+        sendWebTelemetry('card');
+        showToast('已开始下载 1620×2160 高清外设卡');
       } catch (_) { showToast('导出失败，请重试'); }
     };
     await drawWebPosterCanvas(canvas, items);
@@ -1638,6 +1683,10 @@
     });
     const initHash = location.hash.replace(/^#/, '');
     if (VALID_VIEWS.includes(initHash)) navigateTo(initHash, false);
+
+    const dlPrimary = document.getElementById('dlPrimaryBtn');
+    if (dlPrimary) dlPrimary.addEventListener('click', () => sendWebTelemetry('download'));
+    sendWebTelemetry('visit');
 
     // Hydrate full 806-model catalog in background without ever blocking the Hero!
     const ok = await loadCloudCatalog();

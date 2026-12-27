@@ -28,4 +28,8 @@ window.KONE_SITE_CONFIG = {
   // 【上线后 30 天内办完公安联网备案后可选填入】
   psbNumber: '',
   psbCode: '',
+
+  // 自建零隐私匿名统计网关（当托管在 k-one.top 时自动开启，无需第三方统计脚本）
+  analyticsEnabled: false,
+  analyticsUrl: 'https://api.k-one.top/ping',
 };
