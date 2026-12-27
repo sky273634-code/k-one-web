@@ -5,7 +5,36 @@
   const CDN_PRIMARY = 'https://cdn.jsdelivr.net/gh/sky273634-code/k-one-assets@main';
   const CDN_FALLBACK = 'https://ghfast.top/https://raw.githubusercontent.com/sky273634-code/k-one-assets/main';
 
-  const KIND_ORDER = ['mouse', 'mousepad', 'keyboard', 'headset', 'monitor', 'soundcard', 'microphone', 'speaker', 'controller'];
+  const DEFAULT_KIND_ORDER = ['mouse', 'keyboard', 'headset', 'mousepad', 'monitor', 'soundcard', 'microphone', 'speaker', 'controller'];
+  const KIND_ORDER_KEY = 'kone_web_kind_order_v2';
+  function loadWebKindOrder() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KIND_ORDER_KEY) || 'null');
+      if (Array.isArray(parsed) && parsed.length === DEFAULT_KIND_ORDER.length && DEFAULT_KIND_ORDER.every(k => parsed.includes(k))) {
+        return [...parsed];
+      }
+    } catch (_) {}
+    return [...DEFAULT_KIND_ORDER];
+  }
+  const KIND_ORDER = loadWebKindOrder();
+  function isKindOrderCustom() {
+    return KIND_ORDER.some((k, i) => k !== DEFAULT_KIND_ORDER[i]);
+  }
+  function reorderWebKinds(fromId, toId, after) {
+    const f = KIND_ORDER.indexOf(fromId);
+    const t = KIND_ORDER.indexOf(toId);
+    if (f < 0 || t < 0 || f === t) return false;
+    const [m] = KIND_ORDER.splice(f, 1);
+    let idx = KIND_ORDER.indexOf(toId);
+    if (after) idx += 1;
+    KIND_ORDER.splice(idx, 0, m);
+    try { localStorage.setItem(KIND_ORDER_KEY, JSON.stringify(KIND_ORDER)); } catch (_) {}
+    return true;
+  }
+  function resetWebKinds() {
+    KIND_ORDER.splice(0, KIND_ORDER.length, ...DEFAULT_KIND_ORDER);
+    try { localStorage.removeItem(KIND_ORDER_KEY); } catch (_) {}
+  }
   const KIND_LABELS = {
     mouse: '鼠标', mousepad: '鼠标垫', keyboard: '键盘', headset: '耳机',
     monitor: '显示器', soundcard: '声卡', microphone: '麦克风', speaker: '音箱', controller: '手柄',
@@ -229,6 +258,7 @@
 
   function renderKindRail() {
     const rail = document.getElementById('kindRail');
+    const meta = document.getElementById('kindRailMeta');
     if (!rail) return;
     const counts = { all: appState.catalog.length };
     KIND_ORDER.forEach(k => { counts[k] = 0; });
@@ -239,11 +269,29 @@
         全部外设 <span class="cnt">${counts.all}</span>
       </button>
       ${KIND_ORDER.map(k => `
-        <button type="button" class="kind-pill ${appState.kind === k ? 'active' : ''}" data-kind="${k}">
-          ${KIND_LABELS[k]} <span class="cnt">${counts[k]}</span>
+        <button type="button" class="kind-pill ${appState.kind === k ? 'active' : ''}" data-kind="${k}" draggable="true" title="点击筛选 · 拖拽调整品类顺序">
+          <span class="kind-grip" aria-hidden="true">⋮⋮</span>
+          <span>${KIND_LABELS[k]}</span>
+          <span class="cnt">${counts[k]}</span>
         </button>
       `).join('')}
     `;
+
+    if (meta) {
+      meta.innerHTML = isKindOrderCustom()
+        ? `<button type="button" class="kind-reset-btn" id="webKindResetBtn">重置品类顺序</button>`
+        : `<span>⋮⋮ 品类标签支持拖拽排序</span>`;
+      const resetBtn = document.getElementById('webKindResetBtn');
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          resetWebKinds();
+          renderKindRail();
+          showToast('已恢复默认顺序（鼠标 → 键盘 → 耳机…）');
+        };
+      }
+    }
+
+    let draggingKind = null;
     rail.querySelectorAll('[data-kind]').forEach(btn => {
       btn.onclick = () => {
         appState.kind = btn.dataset.kind;
@@ -251,6 +299,39 @@
         renderKindRail();
         renderGearGrid();
       };
+      if (btn.dataset.kind !== 'all') {
+        btn.addEventListener('dragstart', (e) => {
+          draggingKind = btn.dataset.kind;
+          btn.classList.add('is-dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', draggingKind);
+        });
+        btn.addEventListener('dragover', (e) => {
+          if (!draggingKind || draggingKind === btn.dataset.kind) return;
+          e.preventDefault();
+          const rect = btn.getBoundingClientRect();
+          const after = (e.clientX - rect.left) > rect.width / 2;
+          btn.classList.toggle('drag-over-after', after);
+          btn.classList.toggle('drag-over-before', !after);
+        });
+        btn.addEventListener('dragleave', () => {
+          btn.classList.remove('drag-over-before', 'drag-over-after');
+        });
+        btn.addEventListener('drop', (e) => {
+          if (!draggingKind || draggingKind === btn.dataset.kind) return;
+          e.preventDefault();
+          const rect = btn.getBoundingClientRect();
+          const after = (e.clientX - rect.left) > rect.width / 2;
+          if (reorderWebKinds(draggingKind, btn.dataset.kind, after)) {
+            renderKindRail();
+            showToast('已保存新的品类排列顺序');
+          }
+        });
+        btn.addEventListener('dragend', () => {
+          draggingKind = null;
+          rail.querySelectorAll('.kind-pill').forEach(p => p.classList.remove('is-dragging', 'drag-over-before', 'drag-over-after'));
+        });
+      }
     });
   }
 
