@@ -1,201 +1,193 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>K ONE · 外设工作台 — 所有外设，一个入口</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 466 513'%3E%3Crect x='-24' y='-24' width='466' height='513' rx='108' fill='%230B0D12'/%3E%3Cpath fill='%23F4F6FB' d='M65 146 Q66 143 69 141 L159 82 Q163 80 166 83 L169 86 68 245 Q66 248 70 250 L104 262 21 325 Q18 327 15 324 L12 321 Z M125 181 L370 25 Q374 23 377 26 L381 30 222 202 Q219 205 215 205 L121 205 102 227 209 227 Q213 227 217 230 L261 265 Q265 268 261 271 L66 424 Q62 427 59 424 L55 420 156 280 Q159 277 155 274 L96 229 Z'/%3E%3Cpath fill='%233B82F6' d='M124 207H218L210 225H107Z'/%3E%3C/svg%3E" />
-  <meta name="description" content="K ONE 外设工作台网页版：收录 746 款 9 大核心桌面外设、75+ 品牌官方驱动与网页驱动一键直达、8 款热门射击游戏 cm/360° 灵敏度等效换算、在线生成高定桌搭名片。纯净中立，永不卖货。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 466 513'%3E%3Crect x='-24' y='-24' width='466' height='513' rx='108' fill='%230E1117'/%3E%3Cpath fill='%23F4F7FC' d='M65 146 Q66 143 69 141 L159 82 Q163 80 166 83 L169 86 68 245 Q66 248 70 250 L104 262 21 325 Q18 327 15 324 L12 321 Z M125 181 L370 25 Q374 23 377 26 L381 30 222 202 Q219 205 215 205 L121 205 102 227 209 227 Q213 227 217 230 L261 265 Q265 268 261 271 L66 424 Q62 427 59 424 L55 420 156 280 Q159 277 155 274 L96 229 Z'/%3E%3Cpath fill='%232563EB' d='M124 207H218L210 225H107Z'/%3E%3C/svg%3E" />
+  <meta name="description" content="K ONE 外设工作台：所有外设，一个入口。收录 746 款 9 大核心桌面外设、75+ 品牌官方驱动直达、8 款 FPS 灵敏度 cm/360° 换算与在线 3:4 桌搭名片。纯净克制，不卖外设。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
 
-  <!-- Fixed Liquid Glass Top Navigation -->
+  <!-- Minimal Fixed Navigation Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand-lockup">
-        <svg class="brand-svg" viewBox="-4 -4 418 465" aria-hidden="true">
-          <path class="logo-ink" d="M65 146 Q66 143 69 141 L159 82 Q163 80 166 83 L169 86 68 245 Q66 248 70 250 L104 262 21 325 Q18 327 15 324 L12 321 Z M125 181 L370 25 Q374 23 377 26 L381 30 222 202 Q219 205 215 205 L121 205 102 227 209 227 Q213 227 217 230 L261 265 Q265 268 261 271 L66 424 Q62 427 59 424 L55 420 156 280 Q159 277 155 274 L96 229 Z"/>
-          <path class="logo-accent" d="M124 207H218L210 225H107Z"/>
-        </svg>
-        <span class="brand-word">K ONE</span>
-        <span class="brand-pill">WEB</span>
-      </a>
+      <div class="header-left">
+        <a href="#home" class="brand-lockup" data-route="home">
+          <svg class="brand-svg" viewBox="-4 -4 418 465" aria-hidden="true">
+            <path class="logo-ink" d="M65 146 Q66 143 69 141 L159 82 Q163 80 166 83 L169 86 68 245 Q66 248 70 250 L104 262 21 325 Q18 327 15 324 L12 321 Z M125 181 L370 25 Q374 23 377 26 L381 30 222 202 Q219 205 215 205 L121 205 102 227 209 227 Q213 227 217 230 L261 265 Q265 268 261 271 L66 424 Q62 427 59 424 L55 420 156 280 Q159 277 155 274 L96 229 Z"/>
+            <path class="logo-accent" d="M124 207H218L210 225H107Z"/>
+          </svg>
+          <span class="brand-word">K ONE</span>
+        </a>
 
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#origin" class="nav-link" data-nav="origin">初心名片</a>
-        <a href="#library" class="nav-link active" data-nav="library">外设库</a>
-        <a href="#converter" class="nav-link" data-nav="converter">灵敏度换算</a>
-        <a href="#card-studio" class="nav-link" data-nav="card-studio">在线桌搭卡 <span class="nav-badge" id="loadoutCountBadge">0</span></a>
-        <a href="#desktop" class="nav-link" data-nav="desktop">桌面旗舰端</a>
-      </nav>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#home" class="nav-item active" data-route="home">首页</a>
+          <a href="#library" class="nav-item" data-route="library">外设库</a>
+          <a href="#converter" class="nav-item" data-route="converter">灵敏度换算</a>
+          <a href="#studio" class="nav-item" data-route="studio">桌搭名片 <span class="nav-count" id="loadoutCountBadge">0</span></a>
+          <a href="#about" class="nav-item" data-route="about">初心名片</a>
+        </nav>
+      </div>
 
-      <div class="header-actions">
-        <button type="button" class="icon-pill" id="themeBtn" title="切换深色 / 浅色外观" aria-label="切换主题">
-          <span id="themeIcon">☀</span>
+      <div class="header-right">
+        <button type="button" class="search-trigger" id="cmdOpenBtn" title="快速搜索型号与官方驱动 (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>搜索型号或驱动</span>
+          <kbd>Ctrl K</kbd>
         </button>
-        <a href="#desktop" class="btn btn-accent btn-sm">下载桌面端</a>
+
+        <button type="button" class="theme-btn" id="themeBtn" title="切换浅色陶瓷白 / 深色黑曜石" aria-label="切换外观主题">
+          <span id="themeIcon">☾</span>
+        </button>
+
+        <a href="#download" class="client-cta-btn" data-route="download">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>客户端</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO: Player-First Direct Command Entry -->
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-kicker">
-            <span class="live-dot"></span>
-            <span id="heroStatsKicker">云端同步 · 746 款核心外设 · 75+ 品牌官方驱动直达</span>
-          </div>
-          <h1 class="hero-title">所有外设，<br /><span class="accent-text">一个入口。</span></h1>
-          <p class="hero-lead">
-            别再为了调一次 DPI 翻遍半个电脑。把鼠标、磁轴键盘、耳机与声卡的官方驱动收进同一个极简中枢——
-            纯净克制、拒绝捆绑、不卖外设，只为真正热爱外设的玩家而做。
-          </p>
-
-          <form class="hero-search" id="heroSearchForm">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="heroSearchInput" placeholder="搜型号、外号或品牌找驱动，比如 毒蝰 V3、GPW3、Win68HE、Wooting…" autocomplete="off" />
-            <button type="submit" class="btn btn-primary btn-sm">直达外设库</button>
-          </form>
-
-          <div class="hero-quick-tags">
-            <span>热门直达</span>
-            <button type="button" class="q-chip" data-jump-q="PRO X SUPERLIGHT 2">GPW3</button>
-            <button type="button" class="q-chip" data-jump-q="毒蝰 V3">毒蝰 V3 Pro</button>
-            <button type="button" class="q-chip" data-jump-q="A9 Plus">ATK A9 Plus</button>
-            <button type="button" class="q-chip" data-jump-q="Win68HE">狼蛛 Win68HE</button>
-            <button type="button" class="q-chip" data-jump-q="Wooting 60HE+">Wooting 60HE+</button>
-            <button type="button" class="q-chip" data-jump-q="XL2566X+">卓威 400Hz</button>
-          </div>
-
-          <div class="hero-cta-row">
-            <a href="#library" class="btn btn-accent btn-lg">探索 746 款外设库</a>
-            <a href="#converter" class="btn btn-secondary btn-lg">🎯 跨游戏灵敏度换算</a>
-            <a href="#desktop" class="btn btn-ghost btn-lg">Windows 桌面客户端 ↗</a>
-          </div>
-        </div>
-
-        <!-- Live Floating Hardware Showcase Stage pulling directly from Cloud Asset DB -->
-        <div class="hero-stage-grid" id="heroShowcaseGrid" aria-label="旗舰外设实时展示"></div>
-      </div>
-    </section>
-
-    <!-- FOUNDER'S ORIGIN MANIFESTO CARD -->
-    <section class="origin-section" id="origin">
+  <main class="page-root">
+    <!-- ==================== VIEW 1: HOME (CLEAN SINGLE-DECISION HERO + INTERACTIVE LIVE ENTRY) ==================== -->
+    <section class="view-pane active" id="view-home" data-view="home">
       <div class="container">
-        <article class="origin-card">
-          <div class="origin-card-top">
-            <span class="origin-badge">FOUNDER'S NOTE · NO.001 · 创始初心</span>
-            <span class="origin-en">ALL YOUR GEAR · ONE ENTRY</span>
-          </div>
-          <div class="origin-card-grid">
-            <div class="origin-left">
-              <h2 class="origin-headline">桌上的外设越发烧，<br />驱动反而越散乱。</h2>
-              <div class="origin-pillars">
-                <span>⚡ 一个入口直达 75+ 品牌官方驱动</span>
-                <span>🛡 纯净克制 · 不卖外设</span>
-                <span>✦ 746 款统一视角高清定稿素材库</span>
-              </div>
-            </div>
-            <div class="origin-right">
-              <p>
-                鼠标一个客户端、磁轴键盘一个网页、耳机和声卡各占一个托盘——每换一件新装备，桌面就多一层割裂。
-              </p>
-              <p>
-                做 <strong>K ONE</strong> 的初衷很简单：让所有外设驱动回归同一个极简入口。插上即识、一点直达，把被繁杂软件耗掉的耐心，重新还给手感、秩序与热爱。
-              </p>
-              <div class="origin-sign">
-                <strong>K ONE · 独立外设工作台</strong>
-                <span>FOR PLAYERS &amp; DESK ENTHUSIASTS</span>
-              </div>
+        <div class="home-hero">
+          <div class="home-hero-copy">
+            <h1 class="home-headline">所有外设，<br />一个<span class="accent-word">入口。</span></h1>
+            <p class="home-sub">746 款桌面外设与 75+ 品牌官方驱动，插上即识，一点直达。</p>
+            <div class="home-cta-row">
+              <button type="button" class="btn btn-accent btn-xl" id="heroGoLibraryBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>查找我的外设驱动</span>
+              </button>
+              <a href="#download" class="btn btn-ghost-link" data-route="download">下载 Windows 客户端 →</a>
             </div>
           </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- SECTION 1: 746-MODEL CLOUD GEAR LIBRARY & OFFICIAL DRIVER HUB -->
-    <section class="section" id="library">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">CLOUD GEAR DATABASE · 纯 9 大桌面核心品类</div>
-            <h2 class="sec-title">全品牌外设库 & 官方驱动直达</h2>
-          </div>
-          <div class="lib-search-wrap">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="libSearchInput" placeholder="实时筛选型号、品牌、别名…" />
-            <button type="button" class="clear-btn" id="libClearBtn" style="display:none">×</button>
+          <!-- Interactive Live K ONE Entry Simulator (Playable right in the Hero!) -->
+          <div class="hero-demo-card" id="heroDemoCard">
+            <div class="demo-bar">
+              <div class="demo-bar-left">
+                <span class="demo-dot online"></span>
+                <span class="demo-label">实时体验 · 一点直达官方驱动</span>
+              </div>
+              <span class="demo-latency mono" id="demoLatency">0.18 s 匹配</span>
+            </div>
+            <div class="demo-stage" id="heroDemoStage"></div>
+            <div class="demo-tabs" id="heroDemoTabs" role="tablist" aria-label="切换体验设备"></div>
           </div>
         </div>
 
-        <div class="kind-rail-bar">
-          <div class="kind-rail" id="kindRail" role="tablist" aria-label="外设品类筛选"></div>
-          <div class="kind-rail-meta" id="kindRailMeta"></div>
-        </div>
-
-        <div class="lib-controls">
-          <div class="lib-result-meta">
-            <strong id="libKindTitle">鼠标</strong>
-            <span id="libResultCount">加载中…</span>
+        <!-- Clean Horizontal Quick Brand-Driver Bar (Fits cleanly at bottom of first screen!) -->
+        <div class="home-brands-section">
+          <div class="section-row-head">
+            <h3>热门品牌官方驱动直达</h3>
+            <a href="#library" class="text-link" data-route="library">浏览全部 746 款外设 →</a>
           </div>
-          <div class="lib-control-right">
-            <select id="libDriverFilter" class="glass-select" aria-label="驱动筛选">
-              <option value="all">驱动：全部</option>
-              <option value="web">⚡ 支持网页驱动</option>
-              <option value="client">💻 官方客户端</option>
-              <option value="passive">🛡 物理免驱</option>
-            </select>
-            <select id="libSortSelect" class="glass-select" aria-label="排序方式">
-              <option value="users">排序：在用最多</option>
-              <option value="light">排序：最轻量化</option>
-              <option value="brand">排序：按品牌</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="gear-grid" id="gearGrid">
-          <div class="loading-box">正在从 K ONE 云端素材库加载 746 款高清外设…</div>
-        </div>
-
-        <div class="load-more-bar" id="loadMoreBar" style="display:none">
-          <span id="loadMoreInfo"></span>
-          <button type="button" class="btn btn-secondary" id="loadMoreBtn">加载更多型号</button>
+          <div class="brand-quick-grid" id="homeBrandQuickGrid"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: PLAYER-FIRST CROSS-GAME SENSITIVITY & CM/360° CONVERTER -->
-    <section class="section" id="converter">
+    <!-- ==================== VIEW 2: GEAR LIBRARY (LEFT DRAGGABLE SIDEBAR + 746 CLOUD MODELS) ==================== -->
+    <section class="view-pane" id="view-library" data-view="library">
       <div class="container">
-        <div class="sec-head">
+        <div class="lib-head">
           <div>
-            <div class="sec-kicker">ESPORTS TELEMETRY · 1:1 肌肉记忆等效换算</div>
-            <h2 class="sec-title">跨游戏灵敏度 & cm/360° 换算器</h2>
+            <div class="lib-title-line">
+              <h1>外设库</h1>
+              <span class="lib-meta-count" id="libStatsMeta">746 个型号 · 9 大核心品类</span>
+            </div>
+            <p class="lib-sub">纯净收录桌面核心外设 · 统一视角定稿图 · 点击直接打开官方驱动或加入桌搭名片。</p>
+          </div>
+          <div class="lib-search-col">
+            <div class="lib-search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="libSearchInput" placeholder="搜型号、品牌或外号，比如 毒蝰 V3、GPW3、Win68HE…" autocomplete="off" />
+              <button type="button" class="clear-btn" id="libClearBtn" style="display:none">×</button>
+            </div>
+            <div class="lib-hot-tags">
+              <span>热门</span>
+              <button type="button" class="hot-chip" data-lib-hot="PRO X SUPERLIGHT 2">GPW3</button>
+              <button type="button" class="hot-chip" data-lib-hot="毒蝰 V3">毒蝰 V3</button>
+              <button type="button" class="hot-chip" data-lib-hot="A9 Plus">A9 Plus</button>
+              <button type="button" class="hot-chip" data-lib-hot="Win68HE">Win68HE</button>
+              <button type="button" class="hot-chip" data-lib-hot="Wooting 60HE+">60HE+</button>
+              <button type="button" class="hot-chip" data-lib-hot="XL2566X+">XL2566X+</button>
+            </div>
           </div>
         </div>
 
+        <div class="lib-layout">
+          <aside class="lib-sidebar">
+            <div class="lib-side-head">
+              <span>核心品类</span>
+              <div id="libKindMeta"></div>
+            </div>
+            <div class="lib-side-list" id="kindRail" role="tablist" aria-label="外设品类"></div>
+          </aside>
+
+          <div class="lib-main">
+            <div class="lib-toolbar">
+              <div class="lib-toolbar-left">
+                <h2 id="libKindTitle">鼠标</h2>
+                <span id="libResultCount">加载中…</span>
+              </div>
+              <div class="lib-toolbar-right">
+                <select id="libDriverFilter" class="clean-select" aria-label="驱动筛选">
+                  <option value="all">驱动：全部</option>
+                  <option value="web">⚡ 网页驱动</option>
+                  <option value="client">官方客户端</option>
+                  <option value="passive">物理免驱</option>
+                </select>
+                <select id="libSortSelect" class="clean-select" aria-label="排序方式">
+                  <option value="users">排序：在用最多</option>
+                  <option value="light">排序：最轻量化</option>
+                  <option value="brand">排序：按品牌</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="gear-grid" id="gearGrid">
+              <div class="loading-box">正在从 K ONE 云端素材库加载 746 款高清外设…</div>
+            </div>
+
+            <div class="load-more-bar" id="loadMoreBar" style="display:none">
+              <span id="loadMoreInfo"></span>
+              <button type="button" class="btn btn-outline" id="loadMoreBtn">加载更多型号</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CROSS-GAME SENSITIVITY & CM/360° CONVERTER ==================== -->
+    <section class="view-pane" id="view-converter" data-view="converter">
+      <div class="container">
+        <div class="view-head">
+          <div class="view-kicker">ESPORTS TELEMETRY · 1:1 肌肉记忆等效换算</div>
+          <h1>跨游戏灵敏度 &amp; cm/360° 换算</h1>
+          <p>输入你当前主玩游戏的 DPI 与灵敏度，自动换算 8 款主流 FPS 的等效灵敏度，一键复制。</p>
+        </div>
         <div class="conv-shell" id="converterRoot"></div>
       </div>
     </section>
 
-    <!-- SECTION 3: ONLINE SETUP CARD GENERATOR (3:4 VERTICAL SHARE CARD) -->
-    <section class="section" id="card-studio">
+    <!-- ==================== VIEW 4: ONLINE 3:4 DESK CARD STUDIO ==================== -->
+    <section class="view-pane" id="view-studio" data-view="studio">
       <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">ONLINE DESK CARD · 抖音 / 小红书 / 群聊晒图</div>
-            <h2 class="sec-title">在线桌搭名片生成器</h2>
-          </div>
-          <p class="sec-desc">在外设库中点任意卡片右上角「＋」勾选你的同款装备，实时生成 K ONE 3:4 超清透明玻璃桌搭名片。</p>
+        <div class="view-head">
+          <div class="view-kicker">ONLINE DESK CARD · 抖音 / 小红书 / 群聊晒图</div>
+          <h1>在线 3:4 桌搭名片</h1>
+          <p>在「外设库」点卡片右上角「＋」挑选同款装备，实时生成 K ONE 超清竖版桌搭名片并保存原图。</p>
         </div>
-
         <div class="studio-grid">
           <div class="studio-preview-col">
             <canvas id="webPosterCanvas" width="1620" height="2160"></canvas>
@@ -205,72 +197,162 @@
       </div>
     </section>
 
-    <!-- SECTION 4: DESKTOP FLAGSHIP CLIENT COMPARISON & DOWNLOAD -->
-    <section class="section" id="desktop">
-      <div class="container">
-        <div class="desktop-card">
-          <div class="desktop-head">
+    <!-- ==================== VIEW 5: FOUNDER'S ORIGIN MANIFESTO CARD ==================== -->
+    <section class="view-pane" id="view-about" data-view="about">
+      <div class="container about-container">
+        <article class="manifesto-card">
+          <div class="manifesto-top">
+            <span class="manifesto-tag">FOUNDER'S NOTE · NO.001</span>
+            <span class="manifesto-en mono">ALL YOUR GEAR · ONE ENTRY</span>
+          </div>
+
+          <h1 class="manifesto-title">所有外设，一个入口。</h1>
+          <p class="manifesto-lead">桌上的外设越发烧，驱动反而越散乱。</p>
+
+          <div class="manifesto-body">
+            <p>
+              鼠标一个客户端、磁轴键盘一个网页、耳机和声卡又各占一个托盘——每换一件新装备，桌面就多一层割裂。别再为了调一次 DPI、改一个触发行程，翻遍半个电脑。
+            </p>
+            <p>
+              做 <strong>K ONE</strong> 的初衷很简单：把散落各处的品牌驱动、参数与桌面秩序，收进同一个极简入口。插上即识、一点直达；纯净克制、拒绝捆绑、不卖外设，只把效率与审美还给真正热爱外设的人。
+            </p>
+          </div>
+
+          <div class="manifesto-pillars">
+            <div class="pillar-item">
+              <strong class="mono">746+</strong>
+              <span>统一视角高清定稿外设</span>
+            </div>
+            <div class="pillar-item">
+              <strong class="mono">75+</strong>
+              <span>主流品牌官方驱动直达</span>
+            </div>
+            <div class="pillar-item">
+              <strong class="mono">9 大类</strong>
+              <span>纯粹桌面核心外设 · 不卖货</span>
+            </div>
+          </div>
+
+          <div class="manifesto-foot">
             <div>
-              <div class="sec-kicker">K ONE DESKTOP · WINDOWS 旗舰桌面端</div>
-              <h2 class="sec-title">解锁浏览器永远做不到的真机体验</h2>
-              <p class="sec-desc">仅 13.8 MB 超轻量 Rust + WebView2 原生架构，纯净克制、无流氓驻留、不卖外设。</p>
+              <strong>K ONE · 独立外设工作台</strong>
+              <span>面向中国外设玩家 · 持续迭代共创</span>
             </div>
-            <div class="desktop-cta-group">
-              <a href="https://github.com/sky273634-code/k-one-desktop" target="_blank" rel="noopener" class="btn btn-accent btn-lg">下载 K ONE Windows 版 (V1.1)</a>
-              <span class="desktop-meta">Windows 10 / 11 (64-bit) · 免费纯净</span>
-            </div>
-          </div>
-
-          <div class="compare-grid">
-            <div class="compare-col">
-              <h4>K ONE 网页版（当前）</h4>
-              <ul>
-                <li>✓ 手机 / 电脑零下载秒开</li>
-                <li>✓ 746 款外设库与 75+ 品牌官方驱动导航</li>
-                <li>✓ 8 款热门 FPS 灵敏度 & cm/360° 换算</li>
-                <li>✓ 浏览器在线生成 3:4 桌搭名片</li>
-                <li class="muted">× 受浏览器沙盒限制，无法监听 USB 插拔</li>
-                <li class="muted">× 无法直接启动本机已装 EXE 客户端</li>
-              </ul>
-            </div>
-            <div class="compare-col is-pro">
-              <h4>K ONE Windows 桌面旗舰端 <span class="badge-pro">推荐</span></h4>
-              <ul>
-                <li>✓ <strong>USB 真机热插拔自动识别弹窗</strong>（AirPods 级发现卡）</li>
-                <li>✓ <strong>一键直启本机已装 EXE 驱动客户端</strong>（G HUB / 雷云 / ATK HUB 等）</li>
-                <li>✓ <strong>内置离线 AI 语义抠图引擎</strong>（自定义实拍图一键透明化）</li>
-                <li>✓ <strong>2.5K 四比例晒图工坊</strong>（3:4 / 1:1 / 9:16 / 16:9 + 精选壁纸）</li>
-                <li>✓ <strong>746 款云端素材本地持久化</strong>，0ms 秒开断网可用</li>
-                <li>✓ <strong>系统托盘极速切驱</strong> + 全局 ⌘K 搜索</li>
-              </ul>
+            <div class="manifesto-actions">
+              <a href="#library" class="btn btn-outline btn-sm" data-route="library">逛逛外设库</a>
+              <a href="#download" class="btn btn-primary btn-sm" data-route="download">下载客户端 →</a>
             </div>
           </div>
+        </article>
+      </div>
+    </section>
 
-          <div class="smartscreen-tip">
-            <strong>💡 Windows 首次安装安全提示说明：</strong>
-            个人独立开发者软件暂未购买昂贵的商业 EV 签名证书，若首次运行安装程序时 Windows 弹出蓝色「已保护你的电脑」，点击 <strong>「更多信息」→「仍要运行」</strong> 即可安全安装。
+    <!-- ==================== VIEW 6: DEDICATED WINDOWS CLIENT DOWNLOAD PAGE ==================== -->
+    <section class="view-pane" id="view-download" data-view="download">
+      <div class="container">
+        <div class="dl-hero">
+          <div class="dl-copy">
+            <h1 class="dl-title">K ONE 客户端</h1>
+            <p class="dl-sub">适用于 Windows 10 / 11 电脑 · 仅 13.8 MB · 纯净克制。</p>
+
+            <div class="dl-btn-group">
+              <a href="https://github.com/sky273634-code/k-one-desktop" target="_blank" rel="noopener" class="btn btn-accent btn-xl">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>免费下载 Windows 版</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-xl" id="dlSmartScreenToggle">安装安全提示</button>
+            </div>
+
+            <div class="dl-smartscreen-box" id="dlSmartScreenBox" style="display:none">
+              <strong>关于 Windows 首次安装提示：</strong>独立开发者软件暂未购买昂贵的商业 EV 签名证书，若首次运行安装程序时 Windows 提示「已保护你的电脑」，点击 <strong>「更多信息」→「仍要运行」</strong> 即可安全安装。
+            </div>
+
+            <ul class="dl-highlights">
+              <li><span class="hl-dot"></span><strong>USB 真机热插拔自动识别</strong> — 插上外设瞬间弹出磨砂发现卡</li>
+              <li><span class="hl-dot"></span><strong>一键直启本机 EXE 与网页驱动</strong> — 告别桌面翻找各家客户端</li>
+              <li><span class="hl-dot"></span><strong>2.5K 杂志晒图工坊 + 断网秒开图库</strong> — 仅 13.8 MB 原生轻量架构</li>
+            </ul>
+          </div>
+
+          <!-- Ultra-Crisp Live Miniature Preview of the Real K ONE Desktop V1.2 UI -->
+          <div class="dl-mockup-wrap" aria-label="K ONE Windows 客户端真实界面预览">
+            <div class="dk-window">
+              <div class="dk-topbar">
+                <div class="dk-brand">
+                  <svg viewBox="-4 -4 418 465" width="14" height="16"><path fill="currentColor" d="M65 146 Q66 143 69 141 L159 82 Q163 80 166 83 L169 86 68 245 Q66 248 70 250 L104 262 21 325 Q18 327 15 324 L12 321 Z M125 181 L370 25 Q374 23 377 26 L381 30 222 202 Q219 205 215 205 L121 205 102 227 209 227 Q213 227 217 230 L261 265 Q265 268 261 271 L66 424 Q62 427 59 424 L55 420 156 280 Q159 277 155 274 L96 229 Z"/><path fill="#2563EB" d="M124 207H218L210 225H107Z"/></svg>
+                  <strong>K ONE</strong>
+                  <span class="dk-pro">PRO</span>
+                </div>
+                <div class="dk-nav-pills">
+                  <span class="active">我的设备</span>
+                  <span>扫描识别</span>
+                  <span>外设库</span>
+                  <span>品牌库</span>
+                </div>
+                <div class="dk-win-dots"><span></span><span></span><span></span></div>
+              </div>
+
+              <div class="dk-body" id="dkMockupBody"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Minimal Clean 3-Column Editorial Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>K ONE · 外设工作台</strong>
-        <span>所有外设，一个入口 · 纯净克制 · 面向中国外设玩家</span>
+    <div class="container footer-grid">
+      <div class="footer-col-brand">
+        <div class="brand-lockup">
+          <svg class="brand-svg" viewBox="-4 -4 418 465" aria-hidden="true">
+            <path class="logo-ink" d="M65 146 Q66 143 69 141 L159 82 Q163 80 166 83 L169 86 68 245 Q66 248 70 250 L104 262 21 325 Q18 327 15 324 L12 321 Z M125 181 L370 25 Q374 23 377 26 L381 30 222 202 Q219 205 215 205 L121 205 102 227 209 227 Q213 227 217 230 L261 265 Q265 268 261 271 L66 424 Q62 427 59 424 L55 420 156 280 Q159 277 155 274 L96 229 Z"/>
+            <path class="logo-accent" d="M124 207H218L210 225H107Z"/>
+          </svg>
+          <span class="brand-word">K ONE</span>
+        </div>
+        <p class="footer-tagline">所有外设，一个入口。<br />纯净克制 · 不卖外设</p>
       </div>
-      <div class="footer-links">
-        <a href="#library">外设库</a>
-        <a href="#converter">灵敏度换算</a>
-        <a href="#card-studio">在线晒图</a>
-        <a href="https://github.com/sky273634-code/k-one-assets" target="_blank" rel="noopener">云端素材库</a>
+
+      <div class="footer-col">
+        <h4>工作台</h4>
+        <a href="#home" data-route="home">首页</a>
+        <a href="#library" data-route="library">746 款外设库</a>
+        <a href="#converter" data-route="converter">灵敏度 &amp; cm/360° 换算</a>
+        <a href="#studio" data-route="studio">在线 3:4 桌搭名片</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>热门品类</h4>
+        <a href="#library" data-jump-kind="mouse">游戏鼠标</a>
+        <a href="#library" data-jump-kind="keyboard">磁轴 / 机械键盘</a>
+        <a href="#library" data-jump-kind="headset">电竞耳机</a>
+        <a href="#library" data-jump-kind="soundcard">桌面声卡与麦克风</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>关于 K ONE</h4>
+        <a href="#about" data-route="about">创始初心名片</a>
+        <a href="#download" data-route="download">Windows 客户端</a>
+        <a href="https://github.com/sky273634-code/k-one-assets" target="_blank" rel="noopener">云端定稿素材库</a>
+        <a href="https://github.com/sky273634-code/k-one-desktop" target="_blank" rel="noopener">开源项目主页</a>
       </div>
     </div>
   </footer>
 
-  <!-- Liquid Glass Single-Gear Detail Drawer -->
+  <!-- Global Ctrl+K Quick Command Search Modal -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="快速搜索外设与驱动">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdInput" placeholder="输入外设型号、外号或品牌，例如 毒蝰 V3、GPW3、ATK、Wooting…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Single-Gear Detail Drawer -->
   <div class="drawer-backdrop" id="detailBackdrop" aria-hidden="true">
     <aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-label="外设详情"></aside>
   </div>
