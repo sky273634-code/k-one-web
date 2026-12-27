@@ -1242,16 +1242,16 @@ body {
   color: var(--ink-2);
 }
 .dk-hero-img {
-  height: 128px;
+  height: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .dk-hero-img img {
   max-width: 100%;
-  max-height: 118px;
+  max-height: 142px;
   object-fit: contain;
-  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.22));
+  filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.22));
 }
 .dk-dock-grid {
   display: grid;
@@ -1269,13 +1269,13 @@ body {
 .dk-dock-item:hover { transform: translateY(-1px); border-color: var(--border-strong); }
 .dk-dock-item.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .dk-dock-thumb {
-  height: 46px;
+  height: 62px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 4px 0 6px;
+  margin: 6px 0 7px;
 }
-.dk-dock-thumb img { max-width: 100%; max-height: 42px; object-fit: contain; }
+.dk-dock-thumb img { max-width: 100%; max-height: 58px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.16)); }
 .dk-dock-name { font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dk-dock-kind { font-size: 9.5px; color: var(--ink-3); }
 
