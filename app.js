@@ -1,5 +1,5 @@
-// K ONE Web V1 · Player-First Cloud Gear Hub + Official Driver Portal + cm/360° Converter + Online 3:4 Setup Card
-// 100% Unified with K ONE Desktop Cloud Fixed Asset Database (change CDN_PRIMARY once when migrating to Aliyun OSS / Tencent COS!)
+// K ONE Web V2.0 · Multi-View Flagship Portal (Home Live Entry · 746 Cloud Gear Library · 8-Game cm/360° · 3:4 Desk Card · Client Download)
+// 100% Unified with K ONE Desktop Cloud Fixed Asset Database (change CDN_PRIMARY once when migrating to Aliyun OSS / Tencent COS)
 
 (function () {
   const CDN_PRIMARY = 'https://cdn.jsdelivr.net/gh/sky273634-code/k-one-assets@main';
@@ -7,6 +7,7 @@
 
   const DEFAULT_KIND_ORDER = ['mouse', 'keyboard', 'headset', 'mousepad', 'monitor', 'soundcard', 'microphone', 'speaker', 'controller'];
   const KIND_ORDER_KEY = 'kone_web_kind_order_v2';
+
   function loadWebKindOrder() {
     try {
       const parsed = JSON.parse(localStorage.getItem(KIND_ORDER_KEY) || 'null');
@@ -16,7 +17,9 @@
     } catch (_) {}
     return [...DEFAULT_KIND_ORDER];
   }
+
   const KIND_ORDER = loadWebKindOrder();
+
   function isKindOrderCustom() {
     return KIND_ORDER.some((k, i) => k !== DEFAULT_KIND_ORDER[i]);
   }
@@ -35,12 +38,13 @@
     KIND_ORDER.splice(0, KIND_ORDER.length, ...DEFAULT_KIND_ORDER);
     try { localStorage.removeItem(KIND_ORDER_KEY); } catch (_) {}
   }
+
   const KIND_LABELS = {
-    mouse: '鼠标', mousepad: '鼠标垫', keyboard: '键盘', headset: '耳机',
+    mouse: '鼠标', keyboard: '键盘', headset: '耳机', mousepad: '鼠标垫',
     monitor: '显示器', soundcard: '声卡', microphone: '麦克风', speaker: '音箱', controller: '手柄',
   };
 
-  // Unified Official Brand Driver Directory (China-first + Global Official)
+  // Official Brand Driver Registry (China-first + Global Official)
   const BRAND_DRIVERS = {
     logitech: { driver: 'G HUB', web: '', support: 'https://www.logitechg.com.cn/zh-cn/innovation/g-hub.html' },
     razer: { driver: 'Synapse 雷云 4', web: '', support: 'https://www.razer.cn/synapse-4' },
@@ -53,9 +57,9 @@
     zowie: { driver: 'XL Setting to Share', web: '', support: 'https://zowie.benq.com.cn/zh-cn/support/download.html' },
     rog: { driver: 'Armoury Crate', web: 'https://gearlink.asus.com/', support: 'https://rog.asus.com.cn/support/' },
     wooting: { driver: 'Wootility', web: 'https://wootility.io/', support: 'https://wooting.io/wootility' },
-    iqunix: { driver: 'IQUNIX 网页驱动', web: 'https://ez.iqunix.com/', support: 'https://iqunix.com/pages/downloads' },
-    melgeek: { driver: 'Hive 网页驱动', web: 'https://hive.melgeek.com/', support: 'https://www.melgeek.com/pages/download' },
-    drunkdeer: { driver: 'Antler 网页驱动', web: 'https://drunkdeer-antler.com/', support: 'https://drunkdeer.com/pages/download' },
+    iqunix: { driver: 'IQUNIX Web', web: 'https://ez.iqunix.com/', support: 'https://iqunix.com/pages/downloads' },
+    melgeek: { driver: 'Hive Web', web: 'https://hive.melgeek.com/', support: 'https://www.melgeek.com/pages/download' },
+    drunkdeer: { driver: 'Antler Web', web: 'https://drunkdeer-antler.com/', support: 'https://drunkdeer.com/pages/download' },
     keychron: { driver: 'Launcher', web: 'https://launcher.keychron.com/', support: 'https://www.keychron.com/blogs/news/keychron-software' },
     nuphy: { driver: 'NuPhyIO', web: 'https://nuphy.io/', support: 'https://nuphy.com/pages/qmk-via' },
     wlmouse: { driver: 'WLMOUSE Hub', web: 'https://hub.wlmouse.com/', support: 'https://www.wlmouse.com/pages/download' },
@@ -91,11 +95,21 @@
     fiio: { driver: 'FiiO Control', web: 'https://fiiocontrol.fiio.com/', support: 'https://www.fiio.com/supports' },
     monsgeek: { driver: 'MonsGeek Web', web: 'https://web.monsgeek.com/', support: 'https://www.monsgeek.com/download/' },
     akko: { driver: 'Akko Cloud', web: 'https://web.akkogear.com/', support: 'https://www.akkogear.com/download/' },
-    hm_xu: { driver: 'HM 网页驱动', web: 'https://hub.hmxu.com/', support: 'https://hub.hmxu.com/' },
+    hm_xu: { driver: 'HM Web', web: 'https://hub.hmxu.com/', support: 'https://hub.hmxu.com/' },
     irok: { driver: 'IROK Web', web: 'https://hub.irok.cn/', support: 'https://www.irok.cn/' },
-    everglide: { driver: '江湾网页驱动', web: 'https://hub.everglide.cn/', support: 'https://hub.everglide.cn/' },
+    everglide: { driver: '江湾 Web', web: 'https://hub.everglide.cn/', support: 'https://hub.everglide.cn/' },
     wobkey: { driver: 'VIA 改键', web: 'https://usevia.app/', support: 'https://www.wobkey.com/pages/downloads' },
   };
+
+  const QUICK_BRANDS = [
+    { name: 'ATK / VXE', driver: 'ATK HUB', tag: '网页驱动', url: 'https://hub.atkgear.com/' },
+    { name: '罗技 G', driver: 'G HUB', tag: '官方客户端', url: 'https://www.logitechg.com.cn/zh-cn/innovation/g-hub.html' },
+    { name: '雷蛇 Razer', driver: 'Synapse 雷云 4', tag: '官方客户端', url: 'https://www.razer.cn/synapse-4' },
+    { name: 'Wooting', driver: 'Wootility', tag: '网页驱动', url: 'https://wootility.io/' },
+    { name: '狼蛛 AULA', driver: 'A HUB', tag: '网页驱动', url: 'https://hub.aulacn.com/' },
+    { name: '迈从 MCHOSE', driver: 'M HUB', tag: '网页驱动', url: 'https://www.mchose.com.cn/pages/hub' },
+    { name: '达尔优 DAREU', driver: 'DAREU 驱动', tag: '网页驱动', url: 'https://driver.dareu.com/' },
+  ];
 
   const GAMES = [
     { id: 'valorant', name: '无畏契约 Valorant', short: '无畏契约', yaw: 0.07, dec: 3 },
@@ -108,10 +122,15 @@
     { id: 'pubg', name: 'PUBG 绝地求生', short: 'PUBG', isPubg: true, dec: 1 },
   ];
 
+  const VALID_VIEWS = ['home', 'library', 'converter', 'studio', 'about', 'download'];
+
   const appState = {
+    route: 'home',
     catalog: [],
     imageSlugs: new Set(),
     activeCdn: CDN_PRIMARY,
+    heroDemoIdx: 0,
+    mockupIdx: 0,
     kind: 'mouse',
     query: '',
     driverFilter: 'all',
@@ -137,7 +156,7 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
   function computeSlug(brandId, model) {
@@ -161,7 +180,7 @@
   }
 
   function getDriverMeta(item) {
-    if (item.kind === 'mousepad') return { type: 'passive', label: '物理免驱', url: '' };
+    if (item.kind === 'mousepad') return { type: 'passive', label: '物理免驱', url: '', name: '物理免驱' };
     const b = BRAND_DRIVERS[item.brandId];
     if (b && b.web && item.kind !== 'headset' && item.kind !== 'monitor') {
       return { type: 'web', label: '⚡ 网页驱动 ↗', url: b.web, name: b.driver };
@@ -169,7 +188,7 @@
     if (b && b.support) {
       return { type: item.kind === 'monitor' ? 'passive' : 'client', label: `↓ ${b.driver} ↗`, url: b.support, name: b.driver };
     }
-    if (item.kind === 'monitor') return { type: 'passive', label: 'OSD 免驱', url: '' };
+    if (item.kind === 'monitor') return { type: 'passive', label: 'OSD 免驱', url: '', name: 'OSD 免驱' };
     return {
       type: 'client',
       label: '官驱检索 ↗',
@@ -192,6 +211,31 @@
     return deg / g.yaw;
   }
 
+  // ==================== MULTI-VIEW ROUTER ====================
+  function navigateTo(view, pushHash = true) {
+    const next = VALID_VIEWS.includes(view) ? view : 'home';
+    appState.route = next;
+
+    document.querySelectorAll('.view-pane').forEach(p => {
+      p.classList.toggle('active', p.dataset.view === next);
+    });
+    document.querySelectorAll('.nav-item').forEach(a => {
+      a.classList.toggle('active', a.dataset.route === next);
+    });
+    document.querySelectorAll('.client-cta-btn').forEach(a => {
+      a.classList.toggle('active', next === 'download');
+    });
+
+    if (pushHash && location.hash !== `#${next}`) {
+      history.pushState(null, '', `#${next}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    if (next === 'studio') renderWebPoster();
+    if (next === 'download') renderDownloadMockup();
+  }
+
+  // ==================== CLOUD CATALOG LOADER ====================
   async function loadCloudCatalog() {
     const urls = [
       `${CDN_PRIMARY}/catalog.json`,
@@ -216,71 +260,202 @@
     return false;
   }
 
-  function renderHeroShowcase() {
-    const grid = document.getElementById('heroShowcaseGrid');
-    if (!grid || !appState.catalog.length) return;
-    const picks = [
-      appState.catalog.find(i => i.model === 'PRO X SUPERLIGHT 2'),
-      appState.catalog.find(i => i.model === '80HE'),
-      appState.catalog.find(i => i.model === 'PRO X 2 LIGHTSPEED'),
-      appState.catalog.find(i => i.model === 'Scarlett 2i2 4th Gen'),
+  // ==================== VIEW 1: HOME LIVE INTERACTIVE DEMO & QUICK BRANDS ====================
+  function getDemoItems() {
+    const find = (pred) => appState.catalog.find(pred);
+    const items = [
+      find(i => i.model === 'PRO X SUPERLIGHT 2') || find(i => i.kind === 'mouse'),
+      find(i => i.model === '60HE+') || find(i => i.model === '80HE') || find(i => i.kind === 'keyboard'),
+      find(i => i.model === 'A9 Plus') || find(i => i.brandId === 'atk' && i.kind === 'mouse'),
+      find(i => i.model === 'PRO X 2 LIGHTSPEED') || find(i => i.kind === 'headset'),
     ].filter(Boolean);
+    return items;
+  }
 
-    grid.innerHTML = picks.map(item => {
-      const u = imgUrlsForItem(item);
-      return `
-        <div class="hero-show-card" data-hero-slug="${esc(u.slug)}">
-          <div class="hero-show-img">
-            <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="${esc(item.model)}" />
-          </div>
-          <div class="hero-show-meta">
-            <span>${esc(item.brand)}</span>
-            <span>${esc(KIND_LABELS[item.kind])}</span>
-          </div>
-          <div class="hero-show-name">${esc(item.model)}</div>
+  function renderHeroDemo() {
+    const stage = document.getElementById('heroDemoStage');
+    const tabs = document.getElementById('heroDemoTabs');
+    const lat = document.getElementById('demoLatency');
+    if (!stage || !tabs) return;
+
+    const demos = getDemoItems();
+    if (!demos.length) {
+      stage.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--ink-3);font-size:13px">正在连接 K ONE 云端外设库…</div>`;
+      return;
+    }
+
+    const active = demos[appState.heroDemoIdx % demos.length];
+    const u = imgUrlsForItem(active);
+    const drv = getDriverMeta(active);
+    const ms = [140, 160, 180, 150][appState.heroDemoIdx % 4];
+    if (lat) lat.textContent = `${ms} ms 匹配`;
+
+    stage.innerHTML = `
+      <div class="demo-img-box">
+        <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="${esc(active.model)}" />
+      </div>
+      <div>
+        <div class="demo-info-kicker">
+          <span class="demo-tag">${esc(KIND_LABELS[active.kind])}</span>
+          <span>${esc(active.brand)}</span>
         </div>
-      `;
-    }).join('');
+        <h3 class="demo-model">${esc(active.model)}</h3>
+        <div class="demo-route-line">
+          <span class="demo-dot"></span>
+          <span>已直连 <strong>${esc(drv.name)}</strong> · ${drv.type === 'web' ? '免安装网页驱动' : '官方客户端直达'}</span>
+        </div>
+        <div class="demo-actions">
+          ${drv.url
+            ? `<a href="${esc(drv.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">打开 ${esc(drv.name)} ↗</a>`
+            : `<span class="btn btn-outline btn-sm">物理免驱</span>`
+          }
+          <button type="button" class="btn btn-outline btn-sm" id="demoOpenDetailBtn">查看型号详情</button>
+        </div>
+      </div>
+    `;
 
-    grid.querySelectorAll('[data-hero-slug]').forEach(el => {
-      el.onclick = () => {
-        const item = appState.catalog.find(i => computeSlug(i.brandId, i.model) === el.dataset.heroSlug);
-        if (item) openDetailDrawer(item);
+    const detBtn = document.getElementById('demoOpenDetailBtn');
+    if (detBtn) detBtn.onclick = () => openDetailDrawer(active);
+
+    tabs.innerHTML = demos.map((it, idx) => `
+      <button type="button" class="demo-tab ${idx === appState.heroDemoIdx ? 'active' : ''}" data-demo-idx="${idx}">
+        <span>${esc(it.model.length > 12 ? it.model.slice(0, 12) + '…' : it.model)}</span>
+        <small>${esc(KIND_LABELS[it.kind])}</small>
+      </button>
+    `).join('');
+
+    tabs.querySelectorAll('[data-demo-idx]').forEach(btn => {
+      btn.onclick = () => {
+        appState.heroDemoIdx = Number(btn.dataset.demoIdx);
+        renderHeroDemo();
       };
     });
+  }
 
-    const kicker = document.getElementById('heroStatsKicker');
-    if (kicker) {
-      const brands = new Set(appState.catalog.map(i => i.brandId || i.brand)).size;
-      kicker.textContent = `云端实时同步 · ${appState.catalog.length} 款核心外设 · ${appState.imageSlugs.size} 张高清定稿图 · ${brands} 个品牌`;
+  function renderHomeQuickBrands() {
+    const grid = document.getElementById('homeBrandQuickGrid');
+    if (!grid) return;
+    grid.innerHTML = QUICK_BRANDS.map((b, i) => `
+      <a href="${esc(b.url)}" target="_blank" rel="noopener" class="brand-quick-card">
+        <div class="bq-top">
+          <span>0${i + 1}</span>
+          <span class="bq-pill">${esc(b.tag)}</span>
+        </div>
+        <div>
+          <div class="bq-name">${esc(b.name)}</div>
+          <div class="bq-drv">${esc(b.driver)} ↗</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  // ==================== VIEW 6: LIVE DESKTOP V1.2 MINIATURE PREVIEW ====================
+  function renderDownloadMockup() {
+    const body = document.getElementById('dkMockupBody');
+    if (!body) return;
+    const find = (pred) => appState.catalog.find(pred);
+    const items = [
+      find(i => i.model.includes('影刺')) || find(i => i.kind === 'headset'),
+      find(i => i.model === 'A9 Plus') || find(i => i.kind === 'mouse'),
+      find(i => i.model === 'Win68HE') || find(i => i.kind === 'keyboard'),
+      find(i => i.model === 'AudioX') || find(i => i.kind === 'soundcard'),
+    ].filter(Boolean);
+
+    if (!items.length) return;
+    const cur = items[appState.mockupIdx % items.length];
+    const cu = imgUrlsForItem(cur);
+    const cdrv = getDriverMeta(cur);
+
+    body.innerHTML = `
+      <div class="dk-hero-card">
+        <div>
+          <div class="dk-hero-badges">
+            <span class="dk-badge online">● 在线</span>
+            <span class="dk-badge">${esc(KIND_LABELS[cur.kind])}</span>
+          </div>
+          <div class="dk-hero-brand">${esc(cur.brand)} / ${esc(cdrv.name)}</div>
+          <div class="dk-hero-model">${esc(cur.model)}</div>
+          <div class="dk-hero-btns">
+            <span class="dk-btn-main">${cdrv.type === 'web' ? '打开网页驱动 ↗' : '启动客户端 ↗'}</span>
+            <span class="dk-btn-sec">官方支持</span>
+            <span class="dk-btn-sec">设备设置</span>
+          </div>
+        </div>
+        <div class="dk-hero-img">
+          <img src="${esc(cu.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(cu.fallback)}';}" alt="${esc(cur.model)}" />
+        </div>
+      </div>
+
+      <div class="dk-dock-grid">
+        ${items.map((it, idx) => {
+          const u = imgUrlsForItem(it);
+          return `
+            <div class="dk-dock-item ${idx === appState.mockupIdx ? 'active' : ''}" data-dk-idx="${idx}">
+              <div class="dk-dock-kind">${esc(it.brand)} · ${esc(KIND_LABELS[it.kind])}</div>
+              <div class="dk-dock-thumb">
+                <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="${esc(it.model)}" />
+              </div>
+              <div class="dk-dock-name">${esc(it.model)}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    body.querySelectorAll('[data-dk-idx]').forEach(el => {
+      el.onclick = () => {
+        appState.mockupIdx = Number(el.dataset.dkIdx);
+        renderDownloadMockup();
+      };
+    });
+  }
+
+  // ==================== VIEW 2: GEAR LIBRARY + DRAGGABLE SIDEBAR ====================
+  function updateLoadoutBadge() {
+    const b = document.getElementById('loadoutCountBadge');
+    if (b) {
+      b.textContent = String(appState.pickedSlugs.length);
+      b.classList.toggle('has-items', appState.pickedSlugs.length > 0);
     }
+  }
+
+  function togglePickSlug(slug, modelName) {
+    const idx = appState.pickedSlugs.indexOf(slug);
+    if (idx >= 0) {
+      appState.pickedSlugs.splice(idx, 1);
+      showToast(`已从桌搭名片移除「${modelName}」`);
+    } else {
+      if (appState.pickedSlugs.length >= 6) {
+        showToast('单张名片最多精选 6 件核心外设');
+        return;
+      }
+      appState.pickedSlugs.push(slug);
+      showToast(`已加入「${modelName}」到在线桌搭名片`);
+    }
+    updateLoadoutBadge();
+    renderGearGrid();
+    if (appState.route === 'studio') renderWebPoster();
   }
 
   function renderKindRail() {
     const rail = document.getElementById('kindRail');
-    const meta = document.getElementById('kindRailMeta');
+    const meta = document.getElementById('libKindMeta');
+    const statsMeta = document.getElementById('libStatsMeta');
     if (!rail) return;
+
     const counts = { all: appState.catalog.length };
     KIND_ORDER.forEach(k => { counts[k] = 0; });
     appState.catalog.forEach(i => { if (counts[i.kind] !== undefined) counts[i.kind]++; });
 
-    rail.innerHTML = `
-      <button type="button" class="kind-pill ${appState.kind === 'all' ? 'active' : ''}" data-kind="all">
-        全部外设 <span class="cnt">${counts.all}</span>
-      </button>
-      ${KIND_ORDER.map(k => `
-        <button type="button" class="kind-pill ${appState.kind === k ? 'active' : ''}" data-kind="${k}" draggable="true" title="点击筛选 · 拖拽调整品类顺序">
-          <span class="kind-grip" aria-hidden="true">⋮⋮</span>
-          <span>${KIND_LABELS[k]}</span>
-          <span class="cnt">${counts[k]}</span>
-        </button>
-      `).join('')}
-    `;
+    if (statsMeta) {
+      const brands = new Set(appState.catalog.map(i => i.brandId || i.brand)).size;
+      statsMeta.textContent = `${appState.catalog.length} 个型号 · ${brands} 个品牌 · 9 大核心品类`;
+    }
 
     if (meta) {
       meta.innerHTML = isKindOrderCustom()
-        ? `<button type="button" class="kind-reset-btn" id="webKindResetBtn">重置品类顺序</button>`
-        : `<span>⋮⋮ 品类标签支持拖拽排序</span>`;
+        ? `<button type="button" class="kind-reset-btn" id="webKindResetBtn">重置</button>`
+        : `<span style="font-size:10.5px;opacity:.75">可拖拽</span>`;
       const resetBtn = document.getElementById('webKindResetBtn');
       if (resetBtn) {
         resetBtn.onclick = () => {
@@ -290,6 +465,22 @@
         };
       }
     }
+
+    rail.innerHTML = `
+      <button type="button" class="kind-pill ${appState.kind === 'all' ? 'active' : ''}" data-kind="all">
+        <span class="kind-left">全部外设</span>
+        <span class="cnt">${counts.all}</span>
+      </button>
+      ${KIND_ORDER.map(k => `
+        <button type="button" class="kind-pill ${appState.kind === k ? 'active' : ''}" data-kind="${k}" draggable="true" title="点击筛选 · 拖拽调整顺序">
+          <span class="kind-left">
+            <span class="kind-grip" aria-hidden="true">⋮⋮</span>
+            <span>${KIND_LABELS[k]}</span>
+          </span>
+          <span class="cnt">${counts[k]}</span>
+        </button>
+      `).join('')}
+    `;
 
     let draggingKind = null;
     rail.querySelectorAll('[data-kind]').forEach(btn => {
@@ -310,7 +501,7 @@
           if (!draggingKind || draggingKind === btn.dataset.kind) return;
           e.preventDefault();
           const rect = btn.getBoundingClientRect();
-          const after = (e.clientX - rect.left) > rect.width / 2;
+          const after = (e.clientY - rect.top) > rect.height / 2;
           btn.classList.toggle('drag-over-after', after);
           btn.classList.toggle('drag-over-before', !after);
         });
@@ -321,10 +512,10 @@
           if (!draggingKind || draggingKind === btn.dataset.kind) return;
           e.preventDefault();
           const rect = btn.getBoundingClientRect();
-          const after = (e.clientX - rect.left) > rect.width / 2;
+          const after = (e.clientY - rect.top) > rect.height / 2;
           if (reorderWebKinds(draggingKind, btn.dataset.kind, after)) {
             renderKindRail();
-            showToast('已保存新的品类排列顺序');
+            showToast('已更新品类排列顺序');
           }
         });
         btn.addEventListener('dragend', () => {
@@ -333,30 +524,6 @@
         });
       }
     });
-  }
-
-  function togglePickSlug(slug, modelName) {
-    const idx = appState.pickedSlugs.indexOf(slug);
-    if (idx >= 0) {
-      appState.pickedSlugs.splice(idx, 1);
-      showToast(`已从在线桌搭清单移除「${modelName}」`);
-    } else {
-      if (appState.pickedSlugs.length >= 6) {
-        showToast('在线 3:4 桌搭名片最多支持勾选 6 件主力外设');
-        return;
-      }
-      appState.pickedSlugs.push(slug);
-      showToast(`已加入在线桌搭名片：${modelName}`);
-    }
-    localStorage.setItem('kone_web_picked', JSON.stringify(appState.pickedSlugs));
-    updateLoadoutBadge();
-    renderGearGrid();
-    renderOnlinePoster();
-  }
-
-  function updateLoadoutBadge() {
-    const el = document.getElementById('loadoutCountBadge');
-    if (el) el.textContent = String(appState.pickedSlugs.length);
   }
 
   function renderGearGrid() {
@@ -373,7 +540,7 @@
       const drv = getDriverMeta(item);
       if (appState.driverFilter !== 'all' && drv.type !== appState.driverFilter) return false;
       if (q) {
-        const hay = `${item.brand} ${item.model} ${item.alias || ''} ${item.tags || ''}`.toLowerCase();
+        const hay = `${item.brand || ''} ${item.model || ''} ${item.alias || ''} ${item.tags || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -381,65 +548,62 @@
 
     if (appState.sort === 'users') list.sort((a, b) => (b.users || 0) - (a.users || 0));
     else if (appState.sort === 'light') list.sort((a, b) => (a.weightG || 999) - (b.weightG || 999));
-    else list.sort((a, b) => String(a.brand || '').localeCompare(String(b.brand || ''), 'zh-CN'));
+    else if (appState.sort === 'brand') list.sort((a, b) => String(a.brand || '').localeCompare(String(b.brand || ''), 'zh-CN'));
 
-    if (titleEl) titleEl.textContent = appState.kind === 'all' ? '全部核心外设' : KIND_LABELS[appState.kind];
-    if (countEl) countEl.textContent = `共 ${list.length} 款型号`;
+    if (titleEl) titleEl.textContent = appState.kind === 'all' ? '全部核心外设' : (KIND_LABELS[appState.kind] || '外设');
+    if (countEl) countEl.textContent = `${list.length} 个型号`;
 
-    if (list.length === 0) {
-      grid.innerHTML = `<div class="loading-box">没有找到匹配「${esc(appState.query)}」的型号，试试换个关键词或品牌名。</div>`;
+    if (!list.length) {
+      grid.innerHTML = `<div class="loading-box">未找到匹配的外设型号，试试换个关键词或清空筛选条件。</div>`;
       if (moreBar) moreBar.style.display = 'none';
       return;
     }
 
     const slice = list.slice(0, appState.pageSize);
-    grid.innerHTML = slice.map((item) => {
+    grid.innerHTML = slice.map((item, idx) => {
       const u = imgUrlsForItem(item);
       const drv = getDriverMeta(item);
       const picked = appState.pickedSlugs.includes(u.slug);
-      const cols = Array.isArray(item.colors) ? item.colors : [];
+      const dots = (item.colors || ['#18181B', '#F4F4F5']).slice(0, 4).map(c => `<i style="background:${esc(c)}"></i>`).join('');
       return `
-        <article class="gear-card ${picked ? 'selected' : ''}" data-card-slug="${esc(u.slug)}">
+        <article class="gear-card ${picked ? 'picked' : ''}" data-card-idx="${idx}">
           <div class="gear-thumb">
-            <button type="button" class="pick-fab ${picked ? 'picked' : ''}" data-pick-slug="${esc(u.slug)}" title="${picked ? '已加入桌搭名片（点击取消）' : '加入在线桌搭名片'}">${picked ? '✓' : '＋'}</button>
             <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="${esc(item.model)}" loading="lazy" />
+            <button type="button" class="pick-fab ${picked ? 'active' : ''}" data-pick-slug="${esc(u.slug)}" data-pick-name="${esc(item.model)}" title="${picked ? '从桌搭名片移除' : '加入在线桌搭名片'}">${picked ? '✓' : '＋'}</button>
           </div>
-          <div class="card-brand-row">
-            <span>${esc(item.brand)}</span>
-            ${cols.length ? `<span class="color-dots">${cols.slice(0, 4).map(h => `<span class="color-dot" style="background:${h}"></span>`).join('')}</span>` : ''}
+          <div class="gear-brand-row">
+            <span>${esc(item.brand || '')}</span>
+            <span class="color-dots">${dots}</span>
           </div>
-          <div class="card-model" title="${esc(item.model)}">${esc(item.model)}</div>
-          <div class="card-tags" title="${esc(item.tags || '')}">${esc(item.tags || KIND_LABELS[item.kind])}</div>
-          <div class="card-foot">
-            <span class="users-txt"><strong>${(item.users || 800).toLocaleString()}</strong> 人在用</span>
+          <div class="gear-model" title="${esc(item.model)}">${esc(item.model)}</div>
+          <div class="gear-tags" title="${esc(item.tags || '')}">${esc(item.tags || KIND_LABELS[item.kind])}</div>
+          <div class="gear-foot">
+            <span class="gear-users"><strong>${(item.users || 800).toLocaleString()}</strong> 人在用</span>
             ${drv.url
               ? `<a href="${esc(drv.url)}" target="_blank" rel="noopener" class="drv-btn ${drv.type === 'web' ? 'is-web' : ''}" data-stop="1">${esc(drv.label)}</a>`
-              : `<span class="users-txt">物理免驱</span>`
+              : `<span class="drv-btn">${esc(drv.label)}</span>`
             }
           </div>
         </article>
       `;
     }).join('');
 
-    grid.querySelectorAll('[data-stop]').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
+    grid.querySelectorAll('[data-stop="1"]').forEach(a => { a.onclick = (e) => e.stopPropagation(); });
     grid.querySelectorAll('[data-pick-slug]').forEach(btn => {
       btn.onclick = (e) => {
         e.stopPropagation();
-        const sl = btn.dataset.pickSlug;
-        const item = appState.catalog.find(i => computeSlug(i.brandId, i.model) === sl);
-        if (item) togglePickSlug(sl, item.model);
+        togglePickSlug(btn.dataset.pickSlug, btn.dataset.pickName);
       };
     });
-    grid.querySelectorAll('[data-card-slug]').forEach(card => {
+    grid.querySelectorAll('[data-card-idx]').forEach(card => {
       card.onclick = () => {
-        const sl = card.dataset.cardSlug;
-        const item = appState.catalog.find(i => computeSlug(i.brandId, i.model) === sl);
+        const item = slice[Number(card.dataset.cardIdx)];
         if (item) openDetailDrawer(item);
       };
     });
 
     const rem = list.length - slice.length;
-    if (moreBar) {
+    if (moreBar && moreInfo) {
       if (rem > 0) {
         moreBar.style.display = 'flex';
         moreInfo.textContent = `已展示 ${slice.length} / ${list.length} 款`;
@@ -449,6 +613,7 @@
     }
   }
 
+  // ==================== DETAIL DRAWER ====================
   function openDetailDrawer(item) {
     const bd = document.getElementById('detailBackdrop');
     const drawer = document.getElementById('detailDrawer');
@@ -458,102 +623,185 @@
     const picked = appState.pickedSlugs.includes(u.slug);
 
     drawer.innerHTML = `
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         <div>
-          <div style="font-size:12px;color:var(--ink-3);font-weight:700">${esc(item.brand)} · ${esc(KIND_LABELS[item.kind])}</div>
-          <h3 style="margin:4px 0 0;font-size:21px;font-weight:850">${esc(item.model)}</h3>
-          ${item.alias ? `<div style="font-size:12px;color:var(--ink-3);margin-top:3px">别名：${esc(item.alias)}</div>` : ''}
+          <span style="font-size:12px;color:var(--ink-3)">${esc(item.brand)} · ${esc(KIND_LABELS[item.kind])}</span>
+          <h2 style="margin:4px 0 0;font-size:24px;font-weight:900;letter-spacing:-0.025em">${esc(item.model)}</h2>
+          ${item.alias ? `<div style="margin-top:4px;font-size:12px;color:var(--ink-3)">玩家别称：${esc(item.alias)}</div>` : ''}
         </div>
-        <button type="button" class="icon-pill" id="closeDrawerBtn">×</button>
+        <button type="button" class="theme-btn" id="closeDrawerBtn">×</button>
       </div>
+
       <div class="drawer-stage">
         <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="${esc(item.model)}" />
       </div>
-      <div style="font-size:13px;color:var(--ink-2)">${esc(item.tags || '')}</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--accent-border)">
-        <div>
-          <div style="font-size:11px;color:var(--ink-3)">官方驱动直达</div>
-          <strong style="font-size:14px">${esc(drv.name || drv.label)}</strong>
+
+      <p style="margin:0 0 18px;font-size:13.5px;color:var(--ink-2);line-height:1.65">${esc(item.tags || 'K ONE 官方云端定稿素材')}</p>
+
+      <div style="padding:14px 16px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--border);margin-bottom:16px">
+        <div style="font-size:11.5px;color:var(--ink-3)">官方驱动直达</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px">
+          <strong style="font-size:14.5px">${esc(drv.name)}</strong>
+          ${drv.url
+            ? `<a href="${esc(drv.url)}" target="_blank" rel="noopener" class="btn btn-accent btn-sm">${esc(drv.label)}</a>`
+            : `<span style="font-size:12px;color:var(--ink-3)">物理免驱</span>`
+          }
         </div>
-        ${drv.url
-          ? `<a href="${esc(drv.url)}" target="_blank" rel="noopener" class="btn btn-accent btn-sm">${esc(drv.label)}</a>`
-          : `<span style="font-size:12px;color:var(--ink-3)">物理免驱</span>`
-        }
       </div>
-      <div style="display:flex;gap:10px;margin-top:auto">
-        <button type="button" class="btn ${picked ? 'btn-secondary' : 'btn-primary'}" style="flex:1;height:42px" id="drawerPickBtn">
-          ${picked ? '✓ 已在在线桌搭名片中（点击移除）' : '＋ 加入我的在线桌搭名片'}
+
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn ${picked ? 'btn-outline' : 'btn-primary'} btn-md" style="flex:1" id="drawerPickBtn">
+          ${picked ? '✓ 已加入桌搭名片（点击移除）' : '＋ 加入我的在线桌搭名片'}
         </button>
       </div>
     `;
+
     bd.classList.add('open');
     bd.setAttribute('aria-hidden', 'false');
-    document.getElementById('closeDrawerBtn').onclick = () => {
-      bd.classList.remove('open');
-      bd.setAttribute('aria-hidden', 'true');
-    };
+    document.getElementById('closeDrawerBtn').onclick = () => closeDetailDrawer();
     document.getElementById('drawerPickBtn').onclick = () => {
       togglePickSlug(u.slug, item.model);
       openDetailDrawer(item);
     };
   }
 
+  function closeDetailDrawer() {
+    const bd = document.getElementById('detailBackdrop');
+    if (bd) {
+      bd.classList.remove('open');
+      bd.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  // ==================== CTRL+K GLOBAL COMMAND PALETTE ====================
+  function openCmdModal() {
+    const bd = document.getElementById('cmdBackdrop');
+    const input = document.getElementById('cmdInput');
+    if (!bd || !input) return;
+    bd.classList.add('open');
+    bd.setAttribute('aria-hidden', 'false');
+    input.value = '';
+    renderCmdResults('');
+    setTimeout(() => input.focus(), 20);
+  }
+
+  function closeCmdModal() {
+    const bd = document.getElementById('cmdBackdrop');
+    if (!bd) return;
+    bd.classList.remove('open');
+    bd.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderCmdResults(rawQ) {
+    const box = document.getElementById('cmdResults');
+    if (!box) return;
+    const q = String(rawQ || '').trim().toLowerCase();
+    const matches = (q
+      ? appState.catalog.filter(it => `${it.brand} ${it.model} ${it.alias || ''} ${it.tags || ''}`.toLowerCase().includes(q))
+      : appState.catalog.slice().sort((a, b) => (b.users || 0) - (a.users || 0))
+    ).slice(0, 10);
+
+    if (!matches.length) {
+      box.innerHTML = `<div style="padding:26px;text-align:center;font-size:13px;color:var(--ink-3)">未找到匹配外设，试试搜索品牌或简化型号</div>`;
+      return;
+    }
+
+    box.innerHTML = matches.map((it, idx) => {
+      const u = imgUrlsForItem(it);
+      const drv = getDriverMeta(it);
+      return `
+        <button type="button" class="cmd-item" data-cmd-idx="${idx}">
+          <div class="cmd-item-left">
+            <div class="cmd-thumb">
+              <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="" />
+            </div>
+            <div>
+              <div class="cmd-title">${esc(it.model)}</div>
+              <div class="cmd-sub">${esc(it.brand)} · ${esc(KIND_LABELS[it.kind])}</div>
+            </div>
+          </div>
+          <span class="drv-btn ${drv.type === 'web' ? 'is-web' : ''}">${esc(drv.label)}</span>
+        </button>
+      `;
+    }).join('');
+
+    box.querySelectorAll('[data-cmd-idx]').forEach(btn => {
+      btn.onclick = () => {
+        const item = matches[Number(btn.dataset.cmdIdx)];
+        closeCmdModal();
+        if (item) openDetailDrawer(item);
+      };
+    });
+  }
+
+  // ==================== VIEW 3: 8-GAME CM/360° CONVERTER ====================
   function renderConverter() {
     const root = document.getElementById('converterRoot');
     if (!root) return;
     const g = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
     const cm = computeCm360(g, appState.dpi, appState.sens);
-    const edpi = g.isPubg ? appState.sens.toFixed(1) : Math.round(appState.dpi * appState.sens).toLocaleString();
+    const edpi = Math.round(appState.dpi * appState.sens);
+    const tier = cm < 25 ? '手腕流 · 高敏' : (cm <= 42 ? '均衡流 · 主流竞技' : (cm <= 60 ? '手臂流 · 精准控枪' : '超低敏 · 极稳定位'));
 
     root.innerHTML = `
-      <div>
-        <div class="conv-metrics">
-          <div class="conv-metric"><span>当前 ${esc(g.short)} eDPI</span><strong>${esc(edpi)}</strong></div>
-          <div class="conv-metric"><span>物理转身距离 (cm/360°)</span><strong style="color:var(--accent)">${cm.toFixed(1)} cm</strong></div>
+      <div class="conv-panel">
+        <div class="conv-hero-metrics">
+          <div class="conv-metric">
+            <span>等效 eDPI</span>
+            <strong>${edpi}</strong>
+          </div>
+          <div class="conv-metric">
+            <span>360° 移动距离</span>
+            <strong style="color:var(--accent)">${cm.toFixed(1)} <small style="font-size:15px">cm</small></strong>
+          </div>
+          <div class="conv-tier">${tier}</div>
         </div>
-        <label class="w-field">
-          <span>当前主玩游戏</span>
-          <select id="wGameSel">
+
+        <div class="f-group">
+          <label>当前主玩游戏</label>
+          <select id="cvGame">
             ${GAMES.map(x => `<option value="${x.id}" ${x.id === appState.gameId ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
           </select>
-        </label>
-        <div class="field-row">
-          <div class="w-field">
-            <span>鼠标 DPI</span>
-            <input type="number" id="wDpiInp" min="100" max="30000" step="50" value="${appState.dpi}" />
-            <div class="conv-chips">
-              ${[400, 800, 1600, 3200].map(v => `<button type="button" class="conv-chip ${appState.dpi === v ? 'active' : ''}" data-wdpi="${v}">${v}</button>`).join('')}
-            </div>
-          </div>
-          <div class="w-field">
-            <span>游戏内灵敏度</span>
-            <input type="number" id="wSensInp" min="0.01" max="100" step="0.01" value="${appState.sens}" />
-            <div class="conv-chips">
-              <button type="button" class="conv-chip" data-wsens="0.25">0.25</button>
-              <button type="button" class="conv-chip" data-wsens="0.35">0.35</button>
-              <button type="button" class="conv-chip" data-wsens="0.45">0.45</button>
-            </div>
-          </div>
         </div>
-        <div class="w-field">
-          <span>换算目标 DPI（支持换鼠标 DPI 同步折算）</span>
-          <input type="number" id="wTargetDpiInp" min="100" max="30000" step="50" value="${appState.targetDpi}" />
+
+        <div class="field-row-2">
+          <div class="f-group">
+            <label>鼠标 DPI</label>
+            <input type="number" id="cvDpi" min="100" max="30000" step="50" value="${appState.dpi}" />
+            <div class="mini-chips">
+              ${[400, 800, 1600, 3200].map(v => `<button type="button" class="mini-chip ${appState.dpi === v ? 'active' : ''}" data-cdpi="${v}">${v}</button>`).join('')}
+            </div>
+          </div>
+          <div class="f-group">
+            <label>游戏内灵敏度</label>
+            <input type="number" id="cvSens" min="0.01" max="100" step="0.01" value="${appState.sens}" />
+            <div class="mini-chips">
+              ${(g.id === 'valorant' ? [0.25, 0.35, 0.45] : (g.id === 'pubg' ? [35, 42, 50] : [0.8, 1.2, 1.8])).map(v => `<button type="button" class="mini-chip" data-csens="${v}">${v}</button>`).join('')}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="conv-table">
-        ${GAMES.map(item => {
-          const val = sensFromCm360(item, appState.targetDpi, cm).toFixed(item.dec);
-          const isCur = item.id === g.id && appState.targetDpi === appState.dpi;
+      <div class="conv-results">
+        <div class="conv-res-head">
+          <span>8 款热门射击游戏 1:1 等效换算</span>
+          <label style="font-size:12px;color:var(--ink-3);font-weight:500">
+            目标 DPI <input type="number" id="cvTargetDpi" value="${appState.targetDpi}" style="width:74px;height:28px;border-radius:7px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--ink);padding:0 7px;font-family:var(--font-mono)" />
+          </label>
+        </div>
+        ${GAMES.map(t => {
+          const val = sensFromCm360(t, appState.targetDpi, cm);
+          const str = val.toFixed(t.dec);
+          const isSelf = t.id === g.id && appState.targetDpi === appState.dpi;
           return `
-            <div class="conv-item ${isCur ? 'is-cur' : ''}">
+            <div class="conv-row ${isSelf ? 'self' : ''}">
               <div>
-                <div style="font-size:13px;font-weight:700">${esc(item.short)}</div>
-                <div style="font-size:11px;color:var(--ink-3);font-family:var(--font-mono)">${appState.targetDpi} DPI · ${cm.toFixed(1)} cm/360°</div>
+                <div class="conv-row-name">${esc(t.short)} ${isSelf ? '<span style="font-size:11px;color:var(--accent)">· 当前</span>' : ''}</div>
+                <div class="conv-row-sub">eDPI ${Math.round(appState.targetDpi * val)} · ${cm.toFixed(1)} cm/360°</div>
               </div>
-              <div style="display:flex;align-items:center;gap:10px">
-                <span class="conv-item-val">${val}</span>
-                <button type="button" class="btn btn-ghost btn-sm" style="height:28px;padding:0 10px" data-wcopy="${val}" data-wg="${esc(item.short)}">复制</button>
+              <div style="display:flex;align-items:center">
+                <span class="conv-row-val">${str}</span>
+                <button type="button" class="drv-btn" data-copy-sens="${str}" data-copy-game="${esc(t.short)}">复制</button>
               </div>
             </div>
           `;
@@ -561,57 +809,54 @@
       </div>
     `;
 
-    document.getElementById('wGameSel').onchange = (e) => {
-      const oldCm = computeCm360(g, appState.dpi, appState.sens);
-      appState.gameId = e.target.value;
-      const ng = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
-      appState.sens = Number(sensFromCm360(ng, appState.dpi, oldCm).toFixed(ng.dec));
-      renderConverter();
-      renderOnlinePoster();
+    document.getElementById('cvGame').onchange = (e) => { appState.gameId = e.target.value; renderConverter(); if (appState.route === 'studio') renderWebPoster(); };
+    document.getElementById('cvDpi').oninput = (e) => {
+      const v = Number(e.target.value);
+      if (v >= 100) { appState.dpi = v; appState.targetDpi = v; renderConverter(); }
     };
-    document.getElementById('wDpiInp').onchange = (e) => {
-      appState.dpi = Math.max(100, Number(e.target.value) || 800);
+    document.getElementById('cvSens').oninput = (e) => {
+      const v = Number(e.target.value);
+      if (v > 0) { appState.sens = v; renderConverter(); }
+    };
+    document.getElementById('cvTargetDpi').oninput = (e) => {
+      const v = Number(e.target.value);
+      if (v >= 100) { appState.targetDpi = v; renderConverter(); }
+    };
+    root.querySelectorAll('[data-cdpi]').forEach(b => b.onclick = () => {
+      appState.dpi = Number(b.dataset.cdpi);
       appState.targetDpi = appState.dpi;
       renderConverter();
-      renderOnlinePoster();
-    };
-    document.getElementById('wSensInp').onchange = (e) => {
-      appState.sens = Math.max(0.001, Number(e.target.value) || 0.35);
-      renderConverter();
-      renderOnlinePoster();
-    };
-    document.getElementById('wTargetDpiInp').onchange = (e) => {
-      appState.targetDpi = Math.max(100, Number(e.target.value) || appState.dpi);
-      renderConverter();
-    };
-    root.querySelectorAll('[data-wdpi]').forEach(b => b.onclick = () => {
-      appState.dpi = Number(b.dataset.wdpi);
-      appState.targetDpi = appState.dpi;
-      renderConverter();
-      renderOnlinePoster();
     });
-    root.querySelectorAll('[data-wsens]').forEach(b => b.onclick = () => {
-      appState.sens = Number(b.dataset.wsens);
+    root.querySelectorAll('[data-csens]').forEach(b => b.onclick = () => {
+      appState.sens = Number(b.dataset.csens);
       renderConverter();
-      renderOnlinePoster();
     });
-    root.querySelectorAll('[data-wcopy]').forEach(b => b.onclick = () => {
-      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.wcopy).catch(() => {});
-      showToast(`已复制 ${b.dataset.wg} 灵敏度：${b.dataset.wcopy}`);
+    root.querySelectorAll('[data-copy-sens]').forEach(b => b.onclick = () => {
+      navigator.clipboard?.writeText(b.dataset.copySens);
+      showToast(`已复制 ${b.dataset.copyGame} 等效灵敏度：${b.dataset.copySens}`);
     });
   }
 
-  function loadImgCors(url) {
+  // ==================== VIEW 4: ONLINE 3:4 DESK CARD STUDIO ====================
+  function loadCorsImage(url, fallback) {
     return new Promise((resolve) => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
+      img.onerror = () => {
+        if (fallback && fallback !== url) {
+          const img2 = new Image();
+          img2.crossOrigin = 'anonymous';
+          img2.onload = () => resolve(img2);
+          img2.onerror = () => resolve(null);
+          img2.src = fallback;
+        } else resolve(null);
+      };
       img.src = url;
     });
   }
 
-  function rr(ctx, x, y, w, h, r) {
+  function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
     ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -621,98 +866,134 @@
     ctx.closePath();
   }
 
-  async function renderOnlinePoster() {
+  function getPickedItems() {
+    const bySlug = new Map(appState.catalog.map(i => [computeSlug(i.brandId, i.model), i]));
+    const picked = appState.pickedSlugs.map(s => bySlug.get(s)).filter(Boolean);
+    if (picked.length > 0) return picked;
+    return [
+      appState.catalog.find(i => i.model === 'PRO X SUPERLIGHT 2'),
+      appState.catalog.find(i => i.model === '60HE+'),
+      appState.catalog.find(i => i.model === 'PRO X 2 LIGHTSPEED'),
+      appState.catalog.find(i => i.model === 'XL2566X+'),
+    ].filter(Boolean);
+  }
+
+  async function renderWebPoster() {
     const canvas = document.getElementById('webPosterCanvas');
     const controls = document.getElementById('webPosterControls');
     if (!canvas || !controls) return;
 
-    const pickedItems = appState.pickedSlugs
-      .map(sl => appState.catalog.find(i => computeSlug(i.brandId, i.model) === sl))
-      .filter(Boolean);
-
-    const g = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
-    const cm = computeCm360(g, appState.dpi, appState.sens);
-    const edpi = g.isPubg ? appState.sens.toFixed(1) : Math.round(appState.dpi * appState.sens);
-
+    const items = getPickedItems();
     controls.innerHTML = `
-      <div style="font-size:13px;font-weight:700;margin-bottom:4px">已入选桌搭外设（${pickedItems.length} / 6）</div>
-      <div class="studio-picked-list">
-        ${pickedItems.map(it => {
-          const sl = computeSlug(it.brandId, it.model);
-          return `<span class="picked-tag">${esc(it.model)} <button type="button" data-rm-pick="${esc(sl)}">×</button></span>`;
-        }).join('') || `<span style="font-size:12px;color:var(--ink-3)">暂未勾选，请去上方外设库点「＋」勾选你的同款外设</span>`}
+      <div>
+        <strong style="font-size:14px">已选装备 (${items.length}/6)</strong>
+        <p style="margin:4px 0 10px;font-size:12px;color:var(--ink-3)">在「外设库」点卡片右上角「＋」可自由增减同款装备</p>
+        <div class="picked-list">
+          ${items.map(it => {
+            const s = computeSlug(it.brandId, it.model);
+            return `<span class="picked-tag">${esc(it.model)} ${appState.pickedSlugs.includes(s) ? `<button type="button" data-rm-slug="${esc(s)}">×</button>` : ''}</span>`;
+          }).join('')}
+        </div>
       </div>
-      <div class="field-row">
-        <label class="w-field">
-          <span>名片标题</span>
-          <input type="text" id="wpTitleInp" value="${esc(appState.cardTitle)}" />
-        </label>
-        <label class="w-field">
-          <span>玩家署名 / 抖音号</span>
-          <input type="text" id="wpHandleInp" value="${esc(appState.playerHandle)}" />
-        </label>
+
+      <div class="field-row-2">
+        <div class="f-group">
+          <label>主标题</label>
+          <input type="text" id="wpTitle" value="${esc(appState.cardTitle)}" />
+        </div>
+        <div class="f-group">
+          <label>你的署名 / 抖音号</label>
+          <input type="text" id="wpHandle" value="${esc(appState.playerHandle)}" />
+        </div>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-bottom:16px;cursor:pointer">
-        <input type="checkbox" id="wpShowSensChk" ${appState.showSensOnCard ? 'checked' : ''} />
-        <span>展示电竞灵敏度铭牌（${esc(g.short)} · ${appState.dpi} DPI · ${cm.toFixed(1)} cm/360°）</span>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer">
+        <input type="checkbox" id="wpShowSens" ${appState.showSensOnCard ? 'checked' : ''} />
+        <span>在顶部附带灵敏度参数条（DPI / eDPI / cm/360°）</span>
       </label>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn btn-accent btn-lg" id="wpDownloadBtn">⬇ 保存 3:4 高清 PNG 桌搭名片</button>
-        <a href="#library" class="btn btn-secondary btn-lg">去外设库选装备</a>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button type="button" class="btn btn-accent btn-md" style="flex:1" id="wpDownloadBtn">保存 1620×2160 高清 PNG</button>
+        <button type="button" class="btn btn-outline btn-md" id="wpGoPickBtn">去外设库选装备</button>
       </div>
     `;
 
-    controls.querySelectorAll('[data-rm-pick]').forEach(b => b.onclick = () => {
-      const it = appState.catalog.find(i => computeSlug(i.brandId, i.model) === b.dataset.rmPick);
-      if (it) togglePickSlug(b.dataset.rmPick, it.model);
+    controls.querySelectorAll('[data-rm-slug]').forEach(b => {
+      b.onclick = () => {
+        appState.pickedSlugs = appState.pickedSlugs.filter(x => x !== b.dataset.rmSlug);
+        updateLoadoutBadge();
+        renderGearGrid();
+        renderWebPoster();
+      };
     });
-    document.getElementById('wpTitleInp').onchange = (e) => { appState.cardTitle = e.target.value; renderOnlinePoster(); };
-    document.getElementById('wpHandleInp').onchange = (e) => { appState.playerHandle = e.target.value; renderOnlinePoster(); };
-    document.getElementById('wpShowSensChk').onchange = (e) => { appState.showSensOnCard = e.target.checked; renderOnlinePoster(); };
+    document.getElementById('wpTitle').oninput = (e) => { appState.cardTitle = e.target.value; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpHandle').oninput = (e) => { appState.playerHandle = e.target.value; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpShowSens').onchange = (e) => { appState.showSensOnCard = e.target.checked; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpGoPickBtn').onclick = () => navigateTo('library');
     document.getElementById('wpDownloadBtn').onclick = () => {
       try {
         const a = document.createElement('a');
-        a.download = `K-ONE-Desk-Card-${Date.now()}.png`;
-        a.href = canvas.toDataURL('image/png');
+        a.download = `K-ONE-DeskCard-${new Date().toISOString().slice(0, 10)}.png`;
+        a.href = canvas.toDataURL('image/png', 1.0);
         a.click();
-        showToast('已导出 1620×2160 高清 K ONE 桌搭名片！');
+        showToast('已开始下载 3:4 超清桌搭名片');
       } catch (_) {
-        showToast('导出受浏览器跨域限制，请使用 K ONE 桌面旗舰端导出 2.5K 无损原图');
+        showToast('导出失败，请重试');
       }
     };
 
-    // Render 1620×2160 Obsidian Glass Setup Card
+    await drawWebPosterCanvas(canvas, items);
+  }
+
+  async function drawWebPosterCanvas(canvas, items) {
     const ctx = canvas.getContext('2d');
     const W = canvas.width;
     const H = canvas.height;
+    const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
+
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-    bgGrad.addColorStop(0, '#070B12');
-    bgGrad.addColorStop(0.5, '#0F1824');
-    bgGrad.addColorStop(1, '#06090F');
+    if (isLight) {
+      bgGrad.addColorStop(0, '#F8F9FC');
+      bgGrad.addColorStop(0.55, '#EFF3FA');
+      bgGrad.addColorStop(1, '#E6EDF8');
+    } else {
+      bgGrad.addColorStop(0, '#090D16');
+      bgGrad.addColorStop(0.5, '#111A2D');
+      bgGrad.addColorStop(1, '#080C15');
+    }
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    const glow = ctx.createRadialGradient(W * 0.2, H * 0.12, 20, W * 0.2, H * 0.12, W * 0.7);
-    glow.addColorStop(0, 'rgba(183, 244, 59, 0.16)');
-    glow.addColorStop(1, 'rgba(183, 244, 59, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
+    const accent = isLight ? '#2563EB' : '#4F8CFF';
+    const ink1 = isLight ? '#0E131B' : '#F4F7FC';
+    const ink2 = isLight ? '#525E70' : '#9AA6BA';
+    const cardBg = isLight ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.06)';
+    const cardStroke = isLight ? 'rgba(15,23,42,0.09)' : 'rgba(255,255,255,0.14)';
 
-    const padX = 88;
-    ctx.fillStyle = '#B7F43B';
-    ctx.font = '800 32px "Inter", sans-serif';
-    ctx.fillText('K ONE  ·  外设工作台', padX, 108);
+    const pad = 82;
+    ctx.fillStyle = accent;
+    ctx.font = '800 32px Inter, sans-serif';
+    ctx.fillText('K ONE  ·  外设工作台', pad, 108);
 
-    ctx.fillStyle = '#F8FAFC';
-    ctx.font = '900 84px "Inter", "Noto Sans SC", sans-serif';
-    ctx.fillText(appState.cardTitle || 'MY DESK SETUP', padX, 224);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = ink2;
+    ctx.font = '600 24px "JetBrains Mono", monospace';
+    ctx.fillText(new Date().toISOString().slice(0, 10).replace(/-/g, '.'), W - pad, 108);
+    ctx.textAlign = 'left';
 
-    let bodyTop = 278;
+    ctx.fillStyle = ink1;
+    ctx.font = '900 84px Inter, "Noto Sans SC", sans-serif';
+    ctx.fillText((appState.cardTitle || 'MY DESK SETUP').slice(0, 18), pad, 212);
+
+    let gridTop = 272;
     if (appState.showSensOnCard) {
-      rr(ctx, padX, bodyTop, W - padX * 2, 92, 24);
-      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      const g = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
+      const cm = computeCm360(g, appState.dpi, appState.sens);
+      const edpi = Math.round(appState.dpi * appState.sens);
+      roundRect(ctx, pad, 256, W - pad * 2, 92, 22);
+      ctx.fillStyle = cardBg;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(183,244,59,0.42)';
+      ctx.strokeStyle = cardStroke;
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -723,169 +1004,206 @@
         ['eDPI', String(edpi)],
         ['cm / 360°', `${cm.toFixed(1)} cm`],
       ];
-      const cw = (W - padX * 2) / cells.length;
+      const cw = (W - pad * 2) / cells.length;
       cells.forEach(([k, v], i) => {
-        ctx.fillStyle = '#8B9AB2';
+        const cx = pad + i * cw + 26;
+        ctx.fillStyle = ink2;
         ctx.font = '600 20px "Noto Sans SC", sans-serif';
-        ctx.fillText(k, padX + i * cw + 24, bodyTop + 34);
-        ctx.fillStyle = i === 4 ? '#B7F43B' : '#F8FAFC';
-        ctx.font = '800 28px "JetBrains Mono", sans-serif';
-        ctx.fillText(v, padX + i * cw + 24, bodyTop + 72);
+        ctx.fillText(k, cx, 290);
+        ctx.fillStyle = i === 4 ? accent : ink1;
+        ctx.font = '800 28px "JetBrains Mono", "Noto Sans SC", sans-serif';
+        ctx.fillText(v, cx, 330);
       });
-      bodyTop += 120;
+      gridTop = 382;
     }
 
-    const list = pickedItems.slice(0, 6);
-    const cols = list.length <= 2 ? 1 : 2;
-    const rows = Math.max(1, Math.ceil(list.length / cols));
+    const cols = items.length <= 2 ? 1 : 2;
+    const rows = Math.max(1, Math.ceil(items.length / cols));
     const gap = 28;
-    const footH = 160;
-    const availH = H - bodyTop - footH - 28;
-    const cardW = (W - padX * 2 - gap * (cols - 1)) / cols;
+    const availH = H - gridTop - 165;
+    const cardW = (W - pad * 2 - gap * (cols - 1)) / cols;
     const cardH = (availH - gap * (rows - 1)) / rows;
 
-    const imgs = await Promise.all(list.map(it => {
+    const loaded = await Promise.all(items.map(it => {
       const u = imgUrlsForItem(it);
-      return loadImgCors(u.primary).then(im => im || loadImgCors(u.fallback));
+      return loadCorsImage(u.primary, u.fallback);
     }));
 
-    list.forEach((it, idx) => {
+    items.forEach((it, idx) => {
       const c = idx % cols;
       const r = Math.floor(idx / cols);
-      const x = padX + c * (cardW + gap);
-      const y = bodyTop + r * (cardH + gap);
-      rr(ctx, x, y, cardW, cardH, 32);
-      ctx.fillStyle = 'rgba(255,255,255,0.055)';
+      const x = pad + c * (cardW + gap);
+      const y = gridTop + r * (cardH + gap);
+
+      roundRect(ctx, x, y, cardW, cardH, 30);
+      ctx.fillStyle = cardBg;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = idx === 0 ? accent : cardStroke;
+      ctx.lineWidth = idx === 0 ? 2.5 : 2;
       ctx.stroke();
 
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '600 24px "Noto Sans SC", sans-serif';
-      ctx.fillText(`${it.brand} · ${KIND_LABELS[it.kind]}`, x + 32, y + 52);
+      ctx.fillStyle = ink2;
+      ctx.font = '700 22px "Noto Sans SC", sans-serif';
+      ctx.fillText(`${KIND_LABELS[it.kind]}  ·  ${it.brand}`, x + 32, y + 48);
 
-      const im = imgs[idx];
-      if (im) {
-        const bw = cardW - 64;
-        const bh = cardH - 180;
-        const sc = Math.min(bw / im.width, bh / im.height);
-        const dw = im.width * sc;
-        const dh = im.height * sc;
-        ctx.drawImage(im, x + (cardW - dw) / 2, y + 72 + (bh - dh) / 2, dw, dh);
+      const img = loaded[idx];
+      if (img) {
+        const boxW = cardW - 76;
+        const boxH = cardH - 178;
+        const scale = Math.min(boxW / img.width, boxH / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.save();
+        ctx.shadowColor = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(0,0,0,0.52)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 14;
+        ctx.drawImage(img, x + (cardW - dw) / 2, y + 64 + (boxH - dh) / 2, dw, dh);
+        ctx.restore();
       }
 
-      ctx.fillStyle = '#F8FAFC';
-      ctx.font = '800 34px "Inter", "Noto Sans SC", sans-serif';
-      ctx.fillText(it.model.slice(0, 22), x + 32, y + cardH - 64);
-      ctx.fillStyle = '#B7F43B';
-      ctx.font = '600 22px "JetBrains Mono", "Noto Sans SC", sans-serif';
-      ctx.fillText((it.tags || '').slice(0, 28), x + 32, y + cardH - 28);
+      ctx.fillStyle = ink1;
+      ctx.font = '800 34px Inter, "Noto Sans SC", sans-serif';
+      ctx.fillText(it.model.length > 18 ? it.model.slice(0, 17) + '…' : it.model, x + 32, y + cardH - 58);
+
+      ctx.fillStyle = ink2;
+      ctx.font = '500 21px "Noto Sans SC", sans-serif';
+      const sub = (it.tags || '').slice(0, 26);
+      ctx.fillText(sub, x + 32, y + cardH - 24);
     });
 
-    // Footer Signature
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-    ctx.beginPath();
-    ctx.moveTo(padX, H - footH);
-    ctx.lineTo(W - padX, H - footH);
-    ctx.stroke();
+    ctx.fillStyle = ink1;
+    ctx.font = '700 30px "Noto Sans SC", sans-serif';
+    ctx.fillText(appState.playerHandle || '@K ONE 外设玩家', pad, H - 72);
 
-    ctx.fillStyle = '#F8FAFC';
-    ctx.font = '800 36px "Inter", "Noto Sans SC", sans-serif';
-    ctx.fillText(appState.playerHandle || '@K ONE 外设玩家', padX, H - 78);
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#B7F43B';
-    ctx.font = '800 28px "Inter", sans-serif';
-    ctx.fillText('POWERED BY K ONE', W - padX, H - 86);
-    ctx.fillStyle = '#8B9AB2';
-    ctx.font = '600 22px "Noto Sans SC", sans-serif';
-    ctx.fillText('所有外设，一个入口', W - padX, H - 50);
+    ctx.fillStyle = ink2;
+    ctx.font = '600 22px Inter, "Noto Sans SC", sans-serif';
+    ctx.fillText('K ONE 外设工作台 · 所有外设，一个入口', W - pad, H - 72);
     ctx.textAlign = 'left';
   }
 
+  // ==================== INIT & EVENT BINDING ====================
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('kone_web_theme_v2', t); } catch (_) {}
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.textContent = t === 'dark' ? '☀' : '☾';
+    if (appState.route === 'studio') renderWebPoster();
+  }
+
   async function init() {
-    // Theme toggle
-    const savedTheme = localStorage.getItem('kone_web_theme') || 'dark';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    const themeIcon = document.getElementById('themeIcon');
-    if (themeIcon) themeIcon.textContent = savedTheme === 'dark' ? '☀' : '☾';
+    const savedTheme = localStorage.getItem('kone_web_theme_v2') || 'light';
+    applyTheme(savedTheme);
+
     document.getElementById('themeBtn').onclick = () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('kone_web_theme', next);
-      if (themeIcon) themeIcon.textContent = next === 'dark' ? '☀' : '☾';
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
     };
 
-    // Hero search & quick chips
-    document.getElementById('heroSearchForm').onsubmit = (e) => {
-      e.preventDefault();
-      appState.kind = 'all';
-      appState.query = document.getElementById('heroSearchInput').value.trim();
-      document.getElementById('libSearchInput').value = appState.query;
-      document.getElementById('libClearBtn').style.display = appState.query ? 'inline-block' : 'none';
-      renderKindRail();
-      renderGearGrid();
-      document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
-    };
-    document.querySelectorAll('[data-jump-q]').forEach(btn => {
-      btn.onclick = () => {
-        appState.kind = 'all';
-        appState.query = btn.dataset.jumpQ;
-        document.getElementById('libSearchInput').value = appState.query;
-        document.getElementById('libClearBtn').style.display = 'inline-block';
-        renderKindRail();
-        renderGearGrid();
-        document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
-      };
+    // Route links
+    document.querySelectorAll('[data-route]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo(el.dataset.route);
+      });
     });
 
-    const libSearch = document.getElementById('libSearchInput');
-    const clearBtn = document.getElementById('libClearBtn');
-    libSearch.oninput = (e) => {
+    document.querySelectorAll('[data-jump-kind]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        appState.kind = el.dataset.jumpKind;
+        appState.query = '';
+        const inp = document.getElementById('libSearchInput');
+        if (inp) inp.value = '';
+        renderKindRail();
+        renderGearGrid();
+        navigateTo('library');
+      });
+    });
+
+    document.getElementById('heroGoLibraryBtn').onclick = () => navigateTo('library');
+
+    // Download page SmartScreen toggle
+    const ssBtn = document.getElementById('dlSmartScreenToggle');
+    const ssBox = document.getElementById('dlSmartScreenBox');
+    if (ssBtn && ssBox) {
+      ssBtn.onclick = () => {
+        ssBox.style.display = ssBox.style.display === 'none' ? 'block' : 'none';
+      };
+    }
+
+    // Ctrl+K Global Command Search
+    document.getElementById('cmdOpenBtn').onclick = openCmdModal;
+    document.getElementById('cmdBackdrop').onclick = (e) => {
+      if (e.target.id === 'cmdBackdrop') closeCmdModal();
+    };
+    document.getElementById('cmdInput').oninput = (e) => renderCmdResults(e.target.value);
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdModal();
+      } else if (e.key === 'Escape') {
+        closeCmdModal();
+        closeDetailDrawer();
+      }
+    });
+
+    // Library controls
+    const libInput = document.getElementById('libSearchInput');
+    const libClear = document.getElementById('libClearBtn');
+    libInput.oninput = (e) => {
       appState.query = e.target.value;
       appState.pageSize = 32;
-      clearBtn.style.display = appState.query ? 'inline-block' : 'none';
+      if (libClear) libClear.style.display = appState.query ? 'inline-block' : 'none';
       renderGearGrid();
     };
-    clearBtn.onclick = () => {
-      appState.query = '';
-      libSearch.value = '';
-      clearBtn.style.display = 'none';
-      renderGearGrid();
-    };
+    if (libClear) {
+      libClear.onclick = () => {
+        appState.query = '';
+        libInput.value = '';
+        libClear.style.display = 'none';
+        renderGearGrid();
+      };
+    }
+    document.querySelectorAll('[data-lib-hot]').forEach(btn => {
+      btn.onclick = () => {
+        appState.kind = 'all';
+        appState.query = btn.dataset.libHot;
+        libInput.value = appState.query;
+        if (libClear) libClear.style.display = 'inline-block';
+        renderKindRail();
+        renderGearGrid();
+      };
+    });
     document.getElementById('libDriverFilter').onchange = (e) => { appState.driverFilter = e.target.value; appState.pageSize = 32; renderGearGrid(); };
     document.getElementById('libSortSelect').onchange = (e) => { appState.sort = e.target.value; renderGearGrid(); };
     document.getElementById('loadMoreBtn').onclick = () => { appState.pageSize += 32; renderGearGrid(); };
+    document.getElementById('detailBackdrop').onclick = (e) => { if (e.target.id === 'detailBackdrop') closeDetailDrawer(); };
 
-    const dbd = document.getElementById('detailBackdrop');
-    dbd.addEventListener('click', (e) => {
-      if (e.target === dbd) { dbd.classList.remove('open'); dbd.setAttribute('aria-hidden', 'true'); }
+    window.addEventListener('hashchange', () => {
+      const h = location.hash.replace(/^#/, '');
+      if (VALID_VIEWS.includes(h) && h !== appState.route) navigateTo(h, false);
     });
+
+    renderHomeQuickBrands();
+    renderConverter();
+
+    // Respect initial URL hash (#download, #library, etc.)
+    const initHash = location.hash.replace(/^#/, '');
+    if (VALID_VIEWS.includes(initHash)) navigateTo(initHash, false);
 
     const ok = await loadCloudCatalog();
     if (!ok) {
-      document.getElementById('gearGrid').innerHTML = `<div class="loading-box">云端素材库暂时连接缓慢，请刷新重试。</div>`;
+      const grid = document.getElementById('gearGrid');
+      if (grid) grid.innerHTML = `<div class="loading-box">云端素材库连接超时，请刷新页面重试。</div>`;
       return;
     }
 
-    // Restore or pre-pick 4 flagship defaults for instant online Setup Card showcase
-    try {
-      const saved = JSON.parse(localStorage.getItem('kone_web_picked') || '[]');
-      if (Array.isArray(saved) && saved.length) appState.pickedSlugs = saved;
-    } catch (_) {}
-    if (appState.pickedSlugs.length === 0) {
-      ['PRO X SUPERLIGHT 2', 'Win68HE', 'PRO X 2 LIGHTSPEED', 'XL2566X+'].forEach(m => {
-        const hit = appState.catalog.find(i => i.model === m);
-        if (hit) appState.pickedSlugs.push(computeSlug(hit.brandId, hit.model));
-      });
-    }
-
-    updateLoadoutBadge();
-    renderHeroShowcase();
+    renderHeroDemo();
     renderKindRail();
     renderGearGrid();
-    renderConverter();
-    renderOnlinePoster();
+    renderDownloadMockup();
+    if (appState.route === 'studio') renderWebPoster();
   }
 
   init();
