@@ -227,6 +227,13 @@
     playerAvatar: '',
     playerQq: '',
     cardTitle: 'MY DESK SETUP',
+    cardSubtitle: '2026 主力外设清单',
+    cardTagline: 'FPS 竞技桌搭',
+    cardLayout: 'bento',
+    cardTheme: 'obsidian',
+    cardAccent: '#5E9EFF',
+    cardShowDate: true,
+    cardPolling: '4000 Hz',
     gameId: 'valorant',
     dpi: 800,
     sens: 0.35,
@@ -898,13 +905,41 @@
     ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
+  const WEB_POSTER_LAYOUTS = [
+    { id: 'bento', name: '画廊 Bento', pro: false },
+    { id: 'grid', name: '全景网格', pro: false },
+    { id: 'spec', name: '极客规格单', pro: false },
+    { id: 'mosaic', name: '错落拼贴', pro: true },
+    { id: 'hero', name: 'C 位展台', pro: true },
+    { id: 'editorial', name: '单品杂志', pro: true },
+  ];
+  const WEB_POSTER_THEMES = [
+    { id: 'obsidian', name: '曜黑磨砂', light: false, img: '' },
+    { id: 'pure', name: '极简纯白', light: true, img: '' },
+    { id: 'cobalt', name: '液态钴蓝', light: false, img: './wallpapers/cobalt.jpg' },
+    { id: 'aurora', name: '极光幕布', light: false, img: './wallpapers/aurora.jpg' },
+    { id: 'sunset', name: '日落氛围', light: false, img: './wallpapers/sunset.jpg' },
+  ];
+  const WEB_POSTER_ACCENTS = ['#5E9EFF', '#34D399', '#38BDF8', '#FB923C', '#F472B6', '#F8FAFC'];
+
   function getPickedItems() {
     const bySlug = new Map(appState.catalog.map(i => [computeSlug(i.brandId, i.model), i]));
     const picked = appState.pickedSlugs.map(s => bySlug.get(s)).filter(Boolean);
     if (picked.length > 0) return picked;
-    return FEATURED_WORKBENCH_ITEMS.slice(0, 4).map(f => ({
+    return FEATURED_WORKBENCH_ITEMS.slice(0, 5).map(f => ({
       brandId: f.brandId, brand: f.brand, model: f.model, kind: f.kind, tags: f.detail, localImg: f.img,
     }));
+  }
+
+  function highlightUpsell(featureName) {
+    const card = document.getElementById('webStudioUpsell');
+    if (card) {
+      card.classList.remove('pulse');
+      void card.offsetWidth;
+      card.classList.add('pulse');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    showToast(`「${featureName}」在 K ONE 瞬驱 Windows 客户端免费开放，体验更完整！`);
   }
 
   async function renderWebPoster() {
@@ -912,44 +947,174 @@
     const controls = document.getElementById('webPosterControls');
     if (!canvas || !controls) return;
     const items = getPickedItems();
+    const isUsingUserPicks = appState.pickedSlugs.length > 0;
+
     controls.innerHTML = `
       <div>
-        <strong style="font-size:14px">已选装备 (${items.length}/6)</strong>
-        <p style="margin:4px 0 10px;font-size:12px;color:var(--ink-3)">在「外设库」点卡片右上角「＋」可自由增减同款装备</p>
+        <div class="studio-sec-head">
+          <span class="studio-sec-title">出镜装备与展示顺序（${items.length}/6）</span>
+          <button type="button" class="pill-btn pill-outline pill-sm" id="wpGoPickBtn">＋ 去外设库选装备</button>
+        </div>
         <div class="picked-list">
-          ${items.map(it => {
+          ${items.map((it, i) => {
             const s = computeSlug(it.brandId, it.model);
-            return `<span class="picked-tag">${esc(it.model)} ${appState.pickedSlugs.includes(s) ? `<button type="button" data-rm-slug="${esc(s)}">×</button>` : ''}</span>`;
+            const isHero = i === 0;
+            return `
+              <span class="picked-tag ${isHero ? 'is-hero' : ''}">
+                <span>${isHero ? '★ ' : ''}${esc(it.model)}</span>
+                ${isUsingUserPicks && i > 0 ? `<button type="button" data-mv-slug="${esc(s)}" data-mv-dir="-1" title="往前排">‹</button>` : ''}
+                ${isUsingUserPicks && i < items.length - 1 ? `<button type="button" data-mv-slug="${esc(s)}" data-mv-dir="1" title="往后排">›</button>` : ''}
+                ${isUsingUserPicks ? `<button type="button" data-rm-slug="${esc(s)}" title="移除">×</button>` : ''}
+              </span>
+            `;
           }).join('')}
         </div>
       </div>
-      <div class="field-row-2">
-        <div class="f-group"><label>主标题</label><input type="text" id="wpTitle" value="${esc(appState.cardTitle)}" /></div>
-        <div class="f-group"><label>署名 / 抖音号</label><input type="text" id="wpHandle" value="${esc(appState.playerHandle)}" /></div>
+
+      <div>
+        <div class="studio-sec-head">
+          <span class="studio-sec-title">排版风格</span>
+          <span class="studio-sec-sub">网页开放 3 套 · 客户端解锁全部 6 套</span>
+        </div>
+        <div class="studio-chip-grid">
+          ${WEB_POSTER_LAYOUTS.map(l => `
+            <button type="button" class="studio-chip ${appState.cardLayout === l.id ? 'active' : ''} ${l.pro ? 'is-pro' : ''}" data-wp-layout="${l.id}" data-wp-pro="${l.pro ? '1' : '0'}" data-wp-name="${esc(l.name)}">
+              <span>${esc(l.name)}</span>
+              ${l.pro ? `<span class="studio-pro-tag">客户端</span>` : ''}
+            </button>
+          `).join('')}
+        </div>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer">
-        <input type="checkbox" id="wpShowSens" ${appState.showSensOnCard ? 'checked' : ''} />
-        <span>顶部附带灵敏度参数条（DPI / eDPI / cm/360°）</span>
-      </label>
+
+      <div>
+        <div class="studio-sec-head">
+          <span class="studio-sec-title">海报底图与光影材质</span>
+          <button type="button" class="studio-chip is-pro" style="padding:3px 9px;font-size:11px" id="wpCustomBgProBtn">＋ 导入壁纸 / AI 底图 <span class="studio-pro-tag">客户端</span></button>
+        </div>
+        <div class="studio-chip-grid">
+          ${WEB_POSTER_THEMES.map(t => `
+            <button type="button" class="studio-chip ${appState.cardTheme === t.id ? 'active' : ''}" data-wp-theme="${t.id}">${esc(t.name)}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <div class="studio-sec-title" style="margin-bottom:6px">点缀主题色</div>
+          <div class="studio-swatches">
+            ${WEB_POSTER_ACCENTS.map(c => `<button type="button" class="studio-swatch ${appState.cardAccent === c ? 'active' : ''}" data-wp-accent="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}
+          </div>
+        </div>
+        <div class="studio-toggles">
+          <label><input type="checkbox" id="wpShowSens" ${appState.showSensOnCard ? 'checked' : ''} /> <span>灵敏度参数</span></label>
+          <label><input type="checkbox" id="wpShowDate" ${appState.cardShowDate ? 'checked' : ''} /> <span>日期水印</span></label>
+        </div>
+      </div>
+
+      <div>
+        <div class="studio-sec-title" style="margin-bottom:6px">主玩游戏 &amp; 竞技参数</div>
+        <div class="studio-chip-grid" style="margin-bottom:8px">
+          ${GAMES.slice(0, 5).map(g => `<button type="button" class="studio-chip ${appState.gameId === g.id ? 'active' : ''}" data-wp-game="${g.id}" style="padding:4px 10px;font-size:11.5px">${esc(g.short)}</button>`).join('')}
+        </div>
+        <div class="studio-row-3">
+          <div class="f-group"><label>灵敏度</label><input type="number" id="wpSensInp" step="0.01" value="${appState.sens}" /></div>
+          <div class="f-group"><label>DPI</label><input type="number" id="wpDpiInp" step="50" value="${appState.dpi}" /></div>
+          <div class="f-group"><label>回报率</label><input type="text" id="wpPollInp" value="${esc(appState.cardPolling)}" placeholder="4000 Hz" /></div>
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="f-group"><label>海报主标题</label><input type="text" id="wpTitle" value="${esc(appState.cardTitle)}" /></div>
+        <div class="f-group"><label>个人署名 / 抖音号</label><input type="text" id="wpHandle" value="${esc(appState.playerHandle)}" /></div>
+      </div>
+      <div class="field-row-2">
+        <div class="f-group"><label>副标题 / 主题语</label><input type="text" id="wpSubtitle" value="${esc(appState.cardSubtitle)}" /></div>
+        <div class="f-group"><label>右上角风格标签</label><input type="text" id="wpTagline" value="${esc(appState.cardTagline)}" /></div>
+      </div>
+
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="pill-btn pill-primary pill-md" style="flex:1" id="wpDownloadBtn">保存 1620×2160 高清 PNG</button>
-        <button type="button" class="pill-btn pill-outline pill-md" id="wpGoPickBtn">去外设库选装备</button>
+        <button type="button" class="pill-btn pill-outline pill-md" style="flex:1" id="wpCopyBtn">复制 3:4 原图</button>
+        <button type="button" class="pill-btn pill-primary pill-md" style="flex:1.35" id="wpDownloadBtn">保存 1620×2160 高清 PNG</button>
+      </div>
+
+      <div class="studio-pro-upsell" id="webStudioUpsell">
+        <div class="studio-pro-head">
+          <strong>⚡ 想要更强大的自定义晒图与自动识别？试试 K ONE 瞬驱客户端</strong>
+        </div>
+        <div class="studio-pro-perks">
+          <span>✦ 2160×2880（2.5K 视网膜）四比例超清导出</span>
+          <span>✦ 解锁全部 6 套杂志排版 + 8 款 AI 高定光影底图</span>
+          <span>✦ 导入自定义壁纸、毛玻璃浓淡精调、最多 9 台同框</span>
+          <span>✦ USB 插上自动识别全套外设，告别手动挑选</span>
+        </div>
+        <div class="studio-pro-foot">
+          <span>原生轻量 12.7 MB · 免费使用 · 离线秒开</span>
+          <a href="#download" class="pill-btn pill-primary pill-sm" id="wpUpsellDlBtn">免费下载 Windows 客户端 →</a>
+        </div>
       </div>
     `;
+
     controls.querySelectorAll('[data-rm-slug]').forEach(b => {
       b.onclick = () => { appState.pickedSlugs = appState.pickedSlugs.filter(x => x !== b.dataset.rmSlug); updateLoadoutBadge(); renderGearGrid(); renderWebPoster(); };
     });
+    controls.querySelectorAll('[data-mv-slug]').forEach(b => {
+      b.onclick = () => {
+        const s = b.dataset.mvSlug, dir = Number(b.dataset.mvDir);
+        const idx = appState.pickedSlugs.indexOf(s);
+        const target = idx + dir;
+        if (idx >= 0 && target >= 0 && target < appState.pickedSlugs.length) {
+          const tmp = appState.pickedSlugs[idx];
+          appState.pickedSlugs[idx] = appState.pickedSlugs[target];
+          appState.pickedSlugs[target] = tmp;
+          renderWebPoster();
+        }
+      };
+    });
+    controls.querySelectorAll('[data-wp-layout]').forEach(b => {
+      b.onclick = () => {
+        if (b.dataset.wpPro === '1') { highlightUpsell(`${b.dataset.wpName} 排版`); return; }
+        appState.cardLayout = b.dataset.wpLayout;
+        renderWebPoster();
+      };
+    });
+    controls.querySelectorAll('[data-wp-theme]').forEach(b => {
+      b.onclick = () => { appState.cardTheme = b.dataset.wpTheme; renderWebPoster(); };
+    });
+    controls.querySelectorAll('[data-wp-accent]').forEach(b => {
+      b.onclick = () => { appState.cardAccent = b.dataset.wpAccent; renderWebPoster(); };
+    });
+    controls.querySelectorAll('[data-wp-game]').forEach(b => {
+      b.onclick = () => { appState.gameId = b.dataset.wpGame; renderConverter(); renderWebPoster(); };
+    });
+    document.getElementById('wpCustomBgProBtn').onclick = () => highlightUpsell('导入自定义壁纸 & 8 款 AI 高定底图');
+    document.getElementById('wpUpsellDlBtn').onclick = (e) => { e.preventDefault(); navigateTo('download'); };
     document.getElementById('wpTitle').oninput = (e) => { appState.cardTitle = e.target.value; drawWebPosterCanvas(canvas, items); };
-    document.getElementById('wpHandle').oninput = (e) => { appState.playerHandle = e.target.value; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpHandle').oninput = (e) => { appState.playerHandle = e.target.value; saveWebProfile(true); drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpSubtitle').oninput = (e) => { appState.cardSubtitle = e.target.value; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpTagline').oninput = (e) => { appState.cardTagline = e.target.value; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpSensInp').oninput = (e) => { const v = Number(e.target.value); if (v > 0) { appState.sens = v; drawWebPosterCanvas(canvas, items); } };
+    document.getElementById('wpDpiInp').oninput = (e) => { const v = Number(e.target.value); if (v >= 100) { appState.dpi = v; drawWebPosterCanvas(canvas, items); } };
+    document.getElementById('wpPollInp').oninput = (e) => { appState.cardPolling = e.target.value; drawWebPosterCanvas(canvas, items); };
     document.getElementById('wpShowSens').onchange = (e) => { appState.showSensOnCard = e.target.checked; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpShowDate').onchange = (e) => { appState.cardShowDate = e.target.checked; drawWebPosterCanvas(canvas, items); };
     document.getElementById('wpGoPickBtn').onclick = () => navigateTo('library');
+    document.getElementById('wpCopyBtn').onclick = () => {
+      if (!navigator.clipboard || typeof ClipboardItem === 'undefined') { showToast('当前浏览器不支持直接复制图片，请点右侧保存 PNG'); return; }
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('已复制 3:4 原图到剪贴板，去微信/抖音直接粘贴即可！');
+        } catch (_) { showToast('复制受浏览器权限限制，请点右侧保存高清 PNG'); }
+      }, 'image/png');
+    };
     document.getElementById('wpDownloadBtn').onclick = () => {
       try {
         const a = document.createElement('a');
         a.download = `K-ONE-DeskCard-${new Date().toISOString().slice(0, 10)}.png`;
         a.href = canvas.toDataURL('image/png', 1.0);
         a.click();
-        showToast('已开始下载 3:4 超清桌搭名片');
+        showToast('已开始下载 1620×2160 高清桌搭名片');
       } catch (_) { showToast('导出失败，请重试'); }
     };
     await drawWebPosterCanvas(canvas, items);
@@ -958,105 +1123,262 @@
   async function drawWebPosterCanvas(canvas, items) {
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const theme = WEB_POSTER_THEMES.find(t => t.id === appState.cardTheme) || WEB_POSTER_THEMES[0];
+    const isLight = Boolean(theme.light);
+
+    // 1. Background (Solid Editorial or Real Optical Wallpaper)
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-    if (isLight) { bgGrad.addColorStop(0, '#FFFFFF'); bgGrad.addColorStop(1, '#F2F4F8'); }
-    else { bgGrad.addColorStop(0, '#08090B'); bgGrad.addColorStop(1, '#10141E'); }
+    if (isLight) { bgGrad.addColorStop(0, '#FFFFFF'); bgGrad.addColorStop(1, '#EFF2F7'); }
+    else { bgGrad.addColorStop(0, '#07090C'); bgGrad.addColorStop(1, '#101520'); }
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    const accent = isLight ? '#0066CC' : '#5E9EFF';
-    const ink1 = isLight ? '#1D1D1F' : '#F7F8F8';
-    const ink2 = isLight ? '#6E6E73' : '#9AA0AA';
-    const cardBg = isLight ? '#FFFFFF' : 'rgba(255,255,255,0.045)';
-    const cardStroke = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.11)';
-
-    const pad = 82;
-    ctx.fillStyle = ink1;
-    ctx.font = '700 32px Inter, "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText('K ONE 瞬驱  ·  外设工作台', pad, 108);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = ink2;
-    ctx.font = '500 24px "JetBrains Mono", monospace';
-    ctx.fillText(new Date().toISOString().slice(0, 10).replace(/-/g, '.'), W - pad, 108);
-    ctx.textAlign = 'left';
-
-    ctx.fillStyle = ink1;
-    ctx.font = '700 84px Inter, "Noto Sans SC", sans-serif';
-    ctx.fillText((appState.cardTitle || 'MY DESK SETUP').slice(0, 18), pad, 212);
-
-    let gridTop = 272;
-    if (appState.showSensOnCard) {
-      const g = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
-      const cm = computeCm360(g, appState.dpi, appState.sens);
-      const edpi = Math.round(appState.dpi * appState.sens);
-      roundRect(ctx, pad, 256, W - pad * 2, 92, 20);
-      ctx.fillStyle = cardBg; ctx.fill(); ctx.strokeStyle = cardStroke; ctx.lineWidth = 2; ctx.stroke();
-      const cells = [['主玩游戏', g.short], ['DPI', String(appState.dpi)], ['灵敏度', String(appState.sens)], ['eDPI', String(edpi)], ['cm / 360°', `${cm.toFixed(1)} cm`]];
-      const cw = (W - pad * 2) / cells.length;
-      cells.forEach(([k, v], i) => {
-        const cx = pad + i * cw + 26;
-        ctx.fillStyle = ink2; ctx.font = '500 20px "Noto Sans SC", sans-serif'; ctx.fillText(k, cx, 290);
-        ctx.fillStyle = i === 4 ? accent : ink1; ctx.font = '700 28px "JetBrains Mono", "Noto Sans SC", sans-serif'; ctx.fillText(v, cx, 330);
-      });
-      gridTop = 382;
+    if (theme.img) {
+      const wpImg = await loadCorsImage(theme.img, '');
+      if (wpImg) {
+        const sc = Math.max(W / wpImg.width, H / wpImg.height);
+        const dw = wpImg.width * sc, dh = wpImg.height * sc;
+        ctx.save();
+        ctx.drawImage(wpImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        ctx.fillStyle = 'rgba(7, 10, 16, 0.56)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
     }
 
-    const cols = items.length <= 2 ? 1 : 2;
-    const rows = Math.max(1, Math.ceil(items.length / cols));
-    const gap = 28;
-    const availH = H - gridTop - 165;
-    const cardW = (W - pad * 2 - gap * (cols - 1)) / cols;
-    const cardH = (availH - gap * (rows - 1)) / rows;
+    const accent = appState.cardAccent || (isLight ? '#0066CC' : '#5E9EFF');
+    const ink1 = isLight ? '#18181B' : '#F7F8F8';
+    const ink2 = isLight ? '#52525B' : '#A1A8B3';
+    const cardBg = isLight ? 'rgba(255,255,255,0.92)' : (theme.img ? 'rgba(13, 17, 26, 0.64)' : 'rgba(255,255,255,0.045)');
+    const cardStroke = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.13)';
+
+    const pad = 80;
+    // Top K ONE | 瞬驱 Editorial Masthead
+    ctx.fillStyle = accent;
+    ctx.beginPath(); ctx.arc(pad + 10, 96, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = ink1;
+    ctx.font = '800 32px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText('K ONE  |  瞬驱', pad + 32, 107);
+
+    if (appState.cardTagline) {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = ink2;
+      ctx.font = '600 24px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(appState.cardTagline.slice(0, 18), W - pad, 106);
+      ctx.textAlign = 'left';
+    }
+
+    // Main Headline & Subtitle
+    ctx.fillStyle = ink1;
+    ctx.font = '800 82px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText((appState.cardTitle || 'MY DESK SETUP').slice(0, 18), pad, 206);
+    if (appState.cardSubtitle) {
+      ctx.fillStyle = ink2;
+      ctx.font = '500 27px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(appState.cardSubtitle.slice(0, 32), pad, 252);
+    }
+
     const loaded = await Promise.all(items.map(it => {
       if (it.localImg) return loadCorsImage(it.localImg, '');
       const u = imgUrlsForItem(it);
       return loadCorsImage(u.primary, u.fallback);
     }));
 
-    items.forEach((it, idx) => {
-      const c = idx % cols, r = Math.floor(idx / cols);
-      const x = pad + c * (cardW + gap), y = gridTop + r * (cardH + gap);
-      roundRect(ctx, x, y, cardW, cardH, 28);
-      ctx.fillStyle = cardBg; ctx.fill(); ctx.strokeStyle = cardStroke; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = ink2; ctx.font = '600 22px "Noto Sans SC", sans-serif';
-      ctx.fillText(`${KIND_LABELS[it.kind]}  ·  ${it.brand}`, x + 32, y + 48);
-      const img = loaded[idx];
+    const g = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
+    const cm = computeCm360(g, appState.dpi, appState.sens);
+    const edpi = Math.round(appState.dpi * appState.sens);
+    const contentTop = appState.cardSubtitle ? 294 : 254;
+    const footerY = H - 72;
+    const availH = H - contentTop - 160;
+    const gap = 26;
+
+    const drawGearCard = (it, img, x, y, w, h, isHeroCard) => {
+      roundRect(ctx, x, y, w, h, 28);
+      ctx.fillStyle = cardBg; ctx.fill();
+      ctx.strokeStyle = isHeroCard ? accent : cardStroke;
+      ctx.lineWidth = isHeroCard ? 2.5 : 2;
+      ctx.stroke();
+
+      if (isHeroCard && w > 900) {
+        // Wide Hero Bento Card: Left large product photo, Right model & telemetry
+        const leftW = Math.round(w * 0.48);
+        if (img) {
+          const bw = leftW - 72, bh = h - 84;
+          const sc = Math.min(bw / img.width, bh / img.height);
+          const dw = img.width * sc, dh = img.height * sc;
+          ctx.save();
+          ctx.shadowColor = isLight ? 'rgba(0,0,0,0.14)' : 'rgba(0,0,0,0.58)';
+          ctx.shadowBlur = 32; ctx.shadowOffsetY = 14;
+          ctx.drawImage(img, x + (leftW - dw) / 2, y + (h - dh) / 2, dw, dh);
+          ctx.restore();
+        }
+        const rx = x + leftW + 20;
+        const rw = w - leftW - 56;
+        ctx.fillStyle = accent;
+        ctx.font = '700 23px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(`★ 主力${KIND_LABELS[it.kind] || '外设'}  ·  ${it.brand || ''}`, rx, y + 66);
+        ctx.fillStyle = ink1;
+        ctx.font = '800 50px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(it.model.length > 16 ? it.model.slice(0, 15) + '…' : it.model, rx, y + 132);
+        ctx.fillStyle = ink2;
+        ctx.font = '500 23px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText((it.tags || '主力桌搭装备').slice(0, 28), rx, y + 174);
+
+        if (appState.showSensOnCard) {
+          const rows = [
+            [`${g.short} 灵敏度`, String(appState.sens)],
+            ['DPI / eDPI', `${appState.dpi} / ${edpi}`],
+            ['回报率', appState.cardPolling || '4000 Hz'],
+            ['cm / 360°', `${cm.toFixed(1)} cm`],
+          ];
+          const rowStart = y + Math.max(216, h - 224);
+          rows.forEach(([k, v], ri) => {
+            const ry = rowStart + ri * 46;
+            ctx.fillStyle = ink2; ctx.font = '500 22px "Segoe UI", "Microsoft YaHei", sans-serif'; ctx.fillText(k, rx, ry);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = ri === 3 ? accent : ink1; ctx.font = '700 24px "JetBrains Mono", "Segoe UI", monospace'; ctx.fillText(v, rx + rw, ry);
+            ctx.textAlign = 'left';
+            if (ri < rows.length - 1) {
+              ctx.strokeStyle = cardStroke; ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(rx, ry + 14); ctx.lineTo(rx + rw, ry + 14); ctx.stroke();
+            }
+          });
+        }
+        return;
+      }
+
+      ctx.fillStyle = ink2; ctx.font = '600 22px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(`${KIND_LABELS[it.kind] || '外设'}  ·  ${it.brand || ''}`, x + 32, y + 48);
       if (img) {
-        const boxW = cardW - 76, boxH = cardH - 178;
+        const boxW = w - 76, boxH = h - 178;
         const scale = Math.min(boxW / img.width, boxH / img.height);
         const dw = img.width * scale, dh = img.height * scale;
         ctx.save();
         ctx.shadowColor = isLight ? 'rgba(0,0,0,0.14)' : 'rgba(0,0,0,0.55)';
-        ctx.shadowBlur = 28; ctx.shadowOffsetY = 14;
-        ctx.drawImage(img, x + (cardW - dw) / 2, y + 64 + (boxH - dh) / 2, dw, dh);
+        ctx.shadowBlur = 26; ctx.shadowOffsetY = 12;
+        ctx.drawImage(img, x + (w - dw) / 2, y + 64 + (boxH - dh) / 2, dw, dh);
         ctx.restore();
       }
-      ctx.fillStyle = ink1; ctx.font = '700 34px Inter, "Noto Sans SC", sans-serif';
-      ctx.fillText(it.model.length > 18 ? it.model.slice(0, 17) + '…' : it.model, x + 32, y + cardH - 58);
-      ctx.fillStyle = ink2; ctx.font = '500 21px "Noto Sans SC", sans-serif';
-      ctx.fillText((it.tags || '').slice(0, 26), x + 32, y + cardH - 24);
-    });
+      ctx.fillStyle = ink1; ctx.font = '700 32px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(it.model.length > 20 ? it.model.slice(0, 19) + '…' : it.model, x + 32, y + h - 56);
+      ctx.fillStyle = ink2; ctx.font = '500 21px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText((it.tags || '').slice(0, 28), x + 32, y + h - 22);
+    };
 
+    const fullW = W - pad * 2;
+    if (appState.cardLayout === 'bento' && items.length >= 2) {
+      // Adaptive Gallery Bento: Row 1 Full-Width Hero + Balanced Bottom Rows (Zero Empty Holes!)
+      const rest = items.slice(1);
+      const heroRatio = rest.length <= 2 ? 0.48 : (rest.length <= 4 ? 0.36 : 0.32);
+      const heroH = Math.round(availH * heroRatio);
+      drawGearCard(items[0], loaded[0], pad, contentTop, fullW, heroH, true);
+
+      const restTop = contentTop + heroH + gap;
+      const restH = availH - heroH - gap;
+      const rowSpec = rest.length === 1 ? [1]
+        : rest.length === 2 ? [2]
+        : rest.length === 3 ? [2, 1]
+        : rest.length === 4 ? [2, 2]
+        : [2, 3];
+      const rowH = (restH - gap * (rowSpec.length - 1)) / rowSpec.length;
+      let cursor = 1;
+      rowSpec.forEach((colsInRow, rIdx) => {
+        const ry = restTop + rIdx * (rowH + gap);
+        const cw = (fullW - gap * (colsInRow - 1)) / colsInRow;
+        for (let c = 0; c < colsInRow && cursor < items.length; c++, cursor++) {
+          drawGearCard(items[cursor], loaded[cursor], pad + c * (cw + gap), ry, cw, rowH, false);
+        }
+      });
+    } else if (appState.cardLayout === 'spec') {
+      // Geek Dossier Spec Sheet
+      let topY = contentTop;
+      if (appState.showSensOnCard) {
+        roundRect(ctx, pad, topY, fullW, 96, 22);
+        ctx.fillStyle = cardBg; ctx.fill(); ctx.strokeStyle = cardStroke; ctx.lineWidth = 2; ctx.stroke();
+        const cells = [['主玩游戏', g.short], ['DPI', String(appState.dpi)], ['灵敏度', String(appState.sens)], ['回报率', appState.cardPolling || '4000 Hz'], ['cm / 360°', `${cm.toFixed(1)} cm`]];
+        const cw = fullW / cells.length;
+        cells.forEach(([k, v], i) => {
+          const cx = pad + i * cw + 26;
+          ctx.fillStyle = ink2; ctx.font = '500 20px "Segoe UI", "Microsoft YaHei", sans-serif'; ctx.fillText(k, cx, topY + 34);
+          ctx.fillStyle = i === 4 ? accent : ink1; ctx.font = '700 28px "JetBrains Mono", "Segoe UI", sans-serif'; ctx.fillText(v, cx, topY + 74);
+        });
+        topY += 122;
+      }
+      const listH = H - topY - 160;
+      const rowGap = 18;
+      const rowH = (listH - rowGap * (items.length - 1)) / Math.max(1, items.length);
+      items.forEach((it, idx) => {
+        const y = topY + idx * (rowH + rowGap);
+        roundRect(ctx, pad, y, fullW, rowH, 24);
+        ctx.fillStyle = cardBg; ctx.fill(); ctx.strokeStyle = idx === 0 ? accent : cardStroke; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = accent; ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText(String(idx + 1).padStart(2, '0'), pad + 34, y + rowH / 2 + 10);
+        const img = loaded[idx];
+        if (img) {
+          const bw = 200, bh = rowH - 36;
+          const sc = Math.min(bw / img.width, bh / img.height);
+          const dw = img.width * sc, dh = img.height * sc;
+          ctx.drawImage(img, pad + 110 + (bw - dw) / 2, y + (rowH - dh) / 2, dw, dh);
+        }
+        ctx.fillStyle = ink2; ctx.font = '600 22px "Segoe UI", "Microsoft YaHei", sans-serif';
+        ctx.fillText(`${KIND_LABELS[it.kind] || '外设'}  ·  ${it.brand || ''}`, pad + 346, y + rowH / 2 - 22);
+        ctx.fillStyle = ink1; ctx.font = '700 36px "Segoe UI", "Microsoft YaHei", sans-serif';
+        ctx.fillText(it.model.slice(0, 26), pad + 346, y + rowH / 2 + 22);
+        ctx.fillStyle = ink2; ctx.font = '500 22px "Segoe UI", "Microsoft YaHei", sans-serif';
+        ctx.fillText((it.tags || '').slice(0, 42), pad + 346, y + rowH / 2 + 56);
+      });
+    } else {
+      // Classic Balanced Grid (Odd last row auto-spans full width!)
+      let gridTop = contentTop;
+      if (appState.showSensOnCard) {
+        roundRect(ctx, pad, gridTop, fullW, 92, 20);
+        ctx.fillStyle = cardBg; ctx.fill(); ctx.strokeStyle = cardStroke; ctx.lineWidth = 2; ctx.stroke();
+        const cells = [['主玩游戏', g.short], ['DPI', String(appState.dpi)], ['灵敏度', String(appState.sens)], ['eDPI', String(edpi)], ['cm / 360°', `${cm.toFixed(1)} cm`]];
+        const cw = fullW / cells.length;
+        cells.forEach(([k, v], i) => {
+          const cx = pad + i * cw + 26;
+          ctx.fillStyle = ink2; ctx.font = '500 20px "Segoe UI", "Microsoft YaHei", sans-serif'; ctx.fillText(k, cx, gridTop + 34);
+          ctx.fillStyle = i === 4 ? accent : ink1; ctx.font = '700 28px "JetBrains Mono", "Segoe UI", sans-serif'; ctx.fillText(v, cx, gridTop + 74);
+        });
+        gridTop += 120;
+      }
+      const gridAvailH = H - gridTop - 160;
+      const cols = items.length <= 2 ? 1 : 2;
+      const rows = Math.max(1, Math.ceil(items.length / cols));
+      const cardH = (gridAvailH - gap * (rows - 1)) / rows;
+      items.forEach((it, idx) => {
+        const r = Math.floor(idx / cols);
+        const isLastAlone = cols === 2 && idx === items.length - 1 && items.length % 2 === 1;
+        const c = isLastAlone ? 0 : (idx % cols);
+        const w = isLastAlone ? fullW : (fullW - gap) / 2;
+        const x = pad + c * (w + gap), y = gridTop + r * (cardH + gap);
+        drawGearCard(it, loaded[idx], x, y, w, cardH, isLastAlone);
+      });
+    }
+
+    // Bottom-Left Owner Avatar + Signature & Bottom-Right Brand Stamp
     let footTextX = pad;
     if (appState.playerAvatar) {
       const avImg = await loadCorsImage(appState.playerAvatar, '');
       if (avImg) {
-        const avSz = 56;
-        const avY = H - 72 - avSz * 0.66;
+        const avSz = 54;
+        const avY = footerY - avSz * 0.68;
         ctx.save();
         ctx.beginPath();
         ctx.arc(pad + avSz / 2, avY + avSz / 2, avSz / 2, 0, Math.PI * 2);
         ctx.clip();
         ctx.drawImage(avImg, pad, avY, avSz, avSz);
         ctx.restore();
-        footTextX = pad + avSz + 18;
+        footTextX = pad + avSz + 16;
       }
     }
-    ctx.fillStyle = ink1; ctx.font = '600 30px "Noto Sans SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(appState.playerHandle || '@K ONE 外设玩家', footTextX, H - 72);
-    ctx.textAlign = 'right'; ctx.fillStyle = ink2; ctx.font = '500 22px Inter, "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText('K ONE 瞬驱外设工作台 · 所有外设，一个入口', W - pad, H - 72);
+    ctx.fillStyle = ink1; ctx.font = '600 28px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(appState.playerHandle || '@K ONE 外设玩家', footTextX, footerY);
+    ctx.textAlign = 'right'; ctx.fillStyle = ink2; ctx.font = '500 22px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+    const stamp = appState.cardShowDate
+      ? `k-one.top  ·  ${new Date().toISOString().slice(0, 10).replace(/-/g, '.')}`
+      : 'K ONE 瞬驱 · 所有外设，一个入口';
+    ctx.fillText(stamp, W - pad, footerY);
     ctx.textAlign = 'left';
   }
 
@@ -1072,7 +1394,7 @@
       }
     } catch (_) {}
   }
-  function saveWebProfile() {
+  function saveWebProfile(skipStudio) {
     try {
       localStorage.setItem(WEB_PROF_KEY, JSON.stringify({
         nickname: appState.playerHandle,
@@ -1082,7 +1404,7 @@
       }));
     } catch (_) {}
     renderWebProfileUI();
-    if (appState.route === 'studio') renderWebPoster();
+    if (!skipStudio && appState.route === 'studio') renderWebPoster();
   }
   function renderWebProfileUI() {
     const btn = document.getElementById('webProfileBtn');
