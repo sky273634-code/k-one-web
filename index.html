@@ -27,6 +27,7 @@
       </a>
 
       <nav class="site-nav" aria-label="主导航">
+        <a href="#origin" class="nav-link" data-nav="origin">初心名片</a>
         <a href="#library" class="nav-link active" data-nav="library">外设库</a>
         <a href="#converter" class="nav-link" data-nav="converter">灵敏度换算</a>
         <a href="#card-studio" class="nav-link" data-nav="card-studio">在线桌搭卡 <span class="nav-badge" id="loadoutCountBadge">0</span></a>
@@ -51,10 +52,10 @@
             <span class="live-dot"></span>
             <span id="heroStatsKicker">云端同步 · 746 款核心外设 · 75+ 品牌官方驱动直达</span>
           </div>
-          <h1 class="hero-title">所有外设，<br /><span class="accent-text">一个入口。</span></h1>
+          <h1 class="hero-title">万千外设，<br /><span class="accent-text">一个入口。</span></h1>
           <p class="hero-lead">
-            买再多牌子的鼠标、磁轴键盘、耳机和声卡，也不用满电脑翻找官网驱动。
-            纯净中立、零广告、不卖货——专为外设玩家打造的全品牌驱动中枢与桌搭档案。
+            别再为了调一次 DPI 翻遍半个电脑。把鼠标、磁轴键盘、耳机与声卡的官方驱动收进同一个极简中枢——
+            纯净中立、零广告、永不卖货，只为真正热爱外设的玩家而做。
           </p>
 
           <form class="hero-search" id="heroSearchForm">
@@ -85,6 +86,40 @@
       </div>
     </section>
 
+    <!-- FOUNDER'S ORIGIN MANIFESTO CARD -->
+    <section class="origin-section" id="origin">
+      <div class="container">
+        <article class="origin-card">
+          <div class="origin-card-top">
+            <span class="origin-badge">FOUNDER'S NOTE · NO.001 · 创始初心</span>
+            <span class="origin-en">ALL YOUR GEAR · ONE ENTRY</span>
+          </div>
+          <div class="origin-card-grid">
+            <div class="origin-left">
+              <h2 class="origin-headline">桌上的外设越发烧，<br />驱动反而越散乱。</h2>
+              <div class="origin-pillars">
+                <span>⚡ 一个入口直达 75+ 品牌官方驱动</span>
+                <span>🛡 纯净克制 · 零广告 · 永不卖货</span>
+                <span>✦ 746 款统一视角高清定稿素材库</span>
+              </div>
+            </div>
+            <div class="origin-right">
+              <p>
+                鼠标一个客户端、磁轴键盘一个网页、耳机和声卡各占一个托盘——每换一件新装备，桌面就多一层割裂。
+              </p>
+              <p>
+                做 <strong>K ONE</strong> 的初衷很简单：让所有外设驱动回归同一个极简入口。插上即识、一点直达，把被繁杂软件耗掉的耐心，重新还给手感、秩序与热爱。
+              </p>
+              <div class="origin-sign">
+                <strong>K ONE · 独立外设工作台</strong>
+                <span>FOR PLAYERS &amp; DESK ENTHUSIASTS</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- SECTION 1: 746-MODEL CLOUD GEAR LIBRARY & OFFICIAL DRIVER HUB -->
     <section class="section" id="library">
       <div class="container">
@@ -100,7 +135,10 @@
           </div>
         </div>
 
-        <div class="kind-rail" id="kindRail" role="tablist" aria-label="外设品类筛选"></div>
+        <div class="kind-rail-bar">
+          <div class="kind-rail" id="kindRail" role="tablist" aria-label="外设品类筛选"></div>
+          <div class="kind-rail-meta" id="kindRailMeta"></div>
+        </div>
 
         <div class="lib-controls">
           <div class="lib-result-meta">
