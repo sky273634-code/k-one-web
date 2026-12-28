@@ -971,13 +971,13 @@
 
         <div class="studio-pro-upsell" style="margin-top:4px">
           <div class="studio-pro-head">
-            <strong>🎯 想要 1:1 无畏契约原生找敏靶场与真 8000Hz 检测？</strong>
+            <strong>🎯 想要 1:1 无畏契约找敏 + 磁轴 RT 急停双实验室？</strong>
           </div>
           <div class="studio-pro-perks">
-            <span>✦ 原生 Windows Raw Input · 零反作弊风险</span>
+            <span>✦ 0.01ms 原生 Windows Raw Input · 零反作弊风险</span>
             <span>✦ 6 轮 PSA 智能找敏 + 4 阶段单枪轨迹回放</span>
-            <span>✦ 10cm 真实 DPI 偏差补偿 + 8000Hz 示波曲线</span>
-            <span>✦ Windows 6/11 指针速度与关闭鼠标加速体检</span>
+            <span>✦ 磁轴 RT 急停实测 + SOCD / 断触体检 + 一键跳官驱</span>
+            <span>✦ 10cm 真 DPI 补偿 + 8000Hz 示波 + 系统鼠标体检</span>
           </div>
           <div class="studio-pro-foot">
             <span>瞬驱桌面客户端免费内置 · 不碰游戏进程</span>
