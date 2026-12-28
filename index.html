@@ -28,7 +28,7 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261227e" />
+  <link rel="stylesheet" href="./styles.css?v=20261228b" />
 </head>
 <body>
   <div class="web-bg-layer" id="webBgLayer" aria-hidden="true"></div>
@@ -232,12 +232,12 @@
               <h1>外设库</h1>
               <span class="lib-meta-count" id="libStatsMeta">806 个型号 · 11 大核心品类</span>
             </div>
-            <p class="lib-sub">统一视角高清定稿素材 · 左侧品类支持拖拽自定义排序 · 点击直达官方驱动或加入外设卡。</p>
+            <p class="lib-sub">查找型号、打开官方驱动，或把设备加入外设卡。</p>
           </div>
           <div class="lib-search-col">
             <div class="lib-search-box">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="text" id="libSearchInput" placeholder="搜型号、品牌或外号，比如 毒蝰 V3、GPW3、Win68HE…" autocomplete="off" />
+              <input type="text" id="libSearchInput" aria-label="搜索外设" placeholder="搜索品牌、型号或外号" autocomplete="off" />
               <button type="button" class="clear-btn" id="libClearBtn" style="display:none">×</button>
             </div>
             <div class="lib-hot-tags">
@@ -382,12 +382,22 @@
           <h1 class="dl-title">插上外设，一步直达驱动。</h1>
           <p class="dl-sub" id="dlSpecSub">仅 12.7 MB 原生 Rust + WebView2 轻量客户端 · 纯净克制 · 断网秒开 806 款图库。</p>
 
-          <div class="dl-btn-row">
+          <div class="dl-btn-row" id="dlWindowsActions">
             <a id="dlPrimaryBtn" href="https://github.com/sky273634-code/k-one-desktop" target="_blank" rel="noopener" class="pill-btn pill-primary pill-xl">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span id="dlPrimaryLabel">免费下载 Windows 版</span>
             </a>
             <button type="button" class="pill-btn pill-outline pill-xl" id="dlSmartScreenToggle">首次安装说明</button>
+          </div>
+
+          <div class="dl-mobile-guide" id="dlMobileGuide" hidden>
+            <p>Windows 客户端请在电脑浏览器访问 k-one.top 下载。</p>
+            <button type="button" class="pill-btn pill-outline pill-md" id="dlCopySiteBtn">一键复制官网链接</button>
+            <input id="dlCopySiteFallback" aria-label="官网链接，长按复制" type="url" readonly hidden />
+            <div class="dl-mobile-links">
+              <a href="#studio" data-route="studio" class="pill-btn pill-primary pill-md">体验在线外设卡</a>
+              <a href="#converter" data-route="converter" class="pill-btn pill-outline pill-md">灵敏度换算</a>
+            </div>
           </div>
 
           <div class="dl-smartscreen-box" id="dlSmartScreenBox" style="display:none">
@@ -417,6 +427,22 @@
   </main>
 
   <!-- Minimal Clean Footer -->
+  <aside class="gear-pick-dock" id="gearPickDock" aria-label="外设卡已选装备" inert>
+    <div class="gear-pick-summary">
+      <div class="gear-pick-thumbs" id="gearPickThumbs"></div>
+      <span id="gearPickCount" aria-live="polite">已选 0/6</span>
+    </div>
+    <button type="button" class="pill-btn pill-outline pill-sm" id="gearPickClear">清空</button>
+    <a href="#studio" class="pill-btn pill-primary pill-sm gear-pick-generate" data-route="studio">生成我的 3:4 外设卡 →</a>
+  </aside>
+  <nav class="mobile-tabbar" aria-label="移动端主导航">
+    <a href="#home" class="nav-item active" data-route="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>首页</span></a>
+    <a href="#library" class="nav-item" data-route="library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>外设库</span></a>
+    <a href="#converter" class="nav-item" data-route="converter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg><span>灵敏度</span></a>
+    <a href="#studio" class="nav-item" data-route="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h4"/></svg><span>外设卡</span><span class="nav-count" id="mobileLoadoutCountBadge" hidden>0</span></a>
+    <a href="#download" class="nav-item" data-route="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>下载</span></a>
+  </nav>
+
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col-brand">
@@ -481,7 +507,7 @@
 
   <div class="web-toast" id="webToast" role="status" aria-live="polite"></div>
 
-  <script src="./site-config.js?v=20261227e"></script>
-  <script src="./app.js?v=20261227e"></script>
+  <script src="./site-config.js?v=20261228b"></script>
+  <script src="./app.js?v=20261228b"></script>
 </body>
 </html>

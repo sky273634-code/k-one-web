@@ -39,10 +39,7 @@
     if (!item) return false;
     const chargeable = item.kind === 'mouse' || item.kind === 'keyboard' || item.kind === 'headset' || item.kind === 'controller';
     if (!chargeable) return false;
-    if (item.charging === 'wireless') return true;
-    if (item.charging === 'wired' || item.charging === 'usb-c') return false;
-    const hay = `${item.tags || ''} ${JSON.stringify(item.specs || {})}`.toLowerCase();
-    return /无线充|磁吸底座|充电底座|powerplay|无线底座/.test(hay);
+    return item.charging === 'wireless';
   }
   const CHINA_CDN = String(SITE_CFG.chinaCdnUrl || 'https://cdn.k-one.top').replace(/\/+$/, '');
   const FALLBACK_CDNS = Array.isArray(SITE_CFG.fallbackCdns) && SITE_CFG.fallbackCdns.length
@@ -418,7 +415,13 @@
     const next = VALID_VIEWS.includes(view) ? view : 'home';
     appState.route = next;
     document.querySelectorAll('.view-pane').forEach(p => p.classList.toggle('active', p.dataset.view === next));
-    document.querySelectorAll('.nav-item').forEach(a => a.classList.toggle('active', a.dataset.route === next));
+    document.querySelectorAll('.nav-item').forEach(a => {
+      const active = a.dataset.route === next;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    updateLoadoutBadge();
     if (pushHash && location.hash !== `#${next}`) history.pushState(null, '', `#${next}`);
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (next === 'studio') renderWebPoster();
@@ -558,7 +561,9 @@
   }
 
   async function loadCloudCatalog() {
-    const bases = [...CDN_CHAIN, '../K-ONE-Assets'];
+    const localBase = '../K-ONE-Assets';
+    const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    const bases = isLocal ? [localBase, ...CDN_CHAIN] : [...CDN_CHAIN, localBase];
     for (const base of bases) {
       const data = await fetchJsonWithTimeout(`${base}/catalog.json`, base.includes('k-one.top') ? 3500 : 5000);
       if (data && Array.isArray(data.items) && data.items.length > 0) {
@@ -611,13 +616,62 @@
     }
   }
 
+  function initMobileDownloadGuide() {
+    const mobile = navigator.userAgentData?.mobile ||
+      /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!mobile) return;
+    const guide = document.getElementById('dlMobileGuide');
+    const siteField = document.getElementById('dlCopySiteFallback');
+    guide.hidden = false;
+    document.getElementById('dlWindowsActions').style.display = 'none';
+    siteField.value = SITE_CFG.siteUrl || 'https://k-one.top';
+    document.getElementById('dlCopySiteBtn').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(siteField.value);
+        siteField.hidden = true;
+        showToast('已复制官网链接');
+      } catch (_) {
+        siteField.hidden = false;
+        siteField.focus({ preventScroll: true });
+        siteField.select();
+        siteField.setSelectionRange(0, siteField.value.length);
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        if (copied) siteField.hidden = true;
+        showToast(copied ? '已复制官网链接' : '请长按链接手动复制');
+      }
+    };
+  }
+
   // ==================== VIEW 2: GEAR LIBRARY ====================
   function updateLoadoutBadge() {
-    const b = document.getElementById('loadoutCountBadge');
-    if (b) {
-      b.textContent = String(appState.pickedSlugs.length);
-      b.classList.toggle('has-items', appState.pickedSlugs.length > 0);
+    const count = appState.pickedSlugs.length;
+    for (const id of ['loadoutCountBadge', 'mobileLoadoutCountBadge']) {
+      const badge = document.getElementById(id);
+      if (!badge) continue;
+      badge.textContent = String(count);
+      badge.classList.toggle('has-items', count > 0);
+      badge.hidden = count === 0;
     }
+    const dock = document.getElementById('gearPickDock');
+    const visible = appState.route === 'library' && count > 0;
+    dock.inert = !visible;
+    dock.classList.toggle('is-visible', visible);
+    document.body.classList.toggle('has-gear-pick-dock', visible);
+    if (!visible) return;
+
+    document.getElementById('gearPickCount').textContent = '已选 ' + count + '/6';
+    const thumbs = getSelectedCatalogItems().map(item => {
+      const urls = imgUrlsForItem(item);
+      const img = document.createElement('img');
+      img.alt = item.model;
+      img.title = item.model;
+      img.addEventListener('error', () => { img.src = urls.fallback; }, { once: true });
+      img.src = item.localImg || urls.primary;
+      return img;
+    });
+    document.getElementById('gearPickThumbs').replaceChildren(...thumbs);
   }
 
   function togglePickSlug(slug, modelName) {
@@ -739,7 +793,7 @@
           <div class="gear-thumb">
             ${isWireless ? `<span class="wireless-charge-pill" title="支持无线充电 / 磁吸充电底座">⚡ 无线充</span>` : ''}
             <img src="${esc(u.primary)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(u.fallback)}';}" alt="${esc(item.model)}" loading="lazy" />
-            <button type="button" class="pick-fab ${picked ? 'active' : ''}" data-pick-slug="${esc(u.slug)}" data-pick-name="${esc(item.model)}">${picked ? '✓' : '＋'}</button>
+            <button type="button" class="pick-fab ${picked ? 'active' : ''}" data-pick-slug="${esc(u.slug)}" data-pick-name="${esc(item.model)}" aria-label="外设卡选品：${esc(item.model)}" aria-pressed="${picked}"><span aria-hidden="true">${picked ? '✓' : '＋'}</span></button>
           </div>
           <div class="gear-brand-row"><span>${esc(item.brand || '')}</span><span class="color-dots">${dots}</span></div>
           <div class="gear-model" title="${esc(item.model)}">${esc(item.model)}</div>
@@ -757,7 +811,14 @@
 
     grid.querySelectorAll('[data-stop="1"]').forEach(a => { a.onclick = (e) => e.stopPropagation(); });
     grid.querySelectorAll('[data-pick-slug]').forEach(btn => {
-      btn.onclick = (e) => { e.stopPropagation(); togglePickSlug(btn.dataset.pickSlug, btn.dataset.pickName); };
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const { pickSlug, pickName } = btn.dataset;
+        togglePickSlug(pickSlug, pickName);
+        if (!btn.isConnected && e.detail === 0) {
+          grid.querySelector('[data-pick-slug="' + CSS.escape(pickSlug) + '"]')?.focus({ preventScroll: true });
+        }
+      };
     });
     grid.querySelectorAll('[data-card-idx]').forEach(card => {
       card.onclick = () => { const it = slice[Number(card.dataset.cardIdx)]; if (it) openDetailDrawer(it); };
@@ -963,11 +1024,31 @@
     { id: 'aurora', name: '极光幕布', light: false, img: './wallpapers/aurora.jpg' },
     { id: 'sunset', name: '日落氛围', light: false, img: './wallpapers/sunset.jpg' },
   ];
-  const WEB_POSTER_ACCENTS = ['#5E9EFF', '#34D399', '#38BDF8', '#FB923C', '#F472B6', '#F8FAFC'];
+  const WEB_POSTER_ACCENTS = ['#5E9EFF', '#34D399', '#38BDF8', '#FB923C', '#F472B6', '#F8FAFC', '#64748B'];
+  const WEB_POSTER_PRESETS = [
+    { name: '极客黑金 FPS', cardTheme: 'obsidian', cardLayout: 'bento', cardAccent: '#5E9EFF', cardTagline: 'FPS 竞技桌搭' },
+    { name: '纯白极简桌搭', cardTheme: 'pure', cardLayout: 'bento', cardAccent: '#64748B', cardTagline: '极简桌面美学' },
+    { name: '液态赛博光影', cardTheme: 'cobalt', cardLayout: 'grid', cardAccent: '#38BDF8', cardTagline: '赛博桌面' },
+    { name: '日落氛围大片', cardTheme: 'sunset', cardLayout: 'grid', cardAccent: '#FB923C', cardTagline: '氛围感桌搭' },
+  ];
+  let webPosterRenderVersion = 0;
+
+  function syncWebPresetButtons(controls) {
+    controls.querySelectorAll('[data-wp-preset]').forEach(button => {
+      const preset = WEB_POSTER_PRESETS[Number(button.dataset.wpPreset)];
+      const active = ['cardTheme', 'cardLayout', 'cardAccent', 'cardTagline'].every(key => appState[key] === preset[key]);
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function getSelectedCatalogItems() {
+    const bySlug = new Map(appState.catalog.map(i => [computeSlug(i.brandId, i.model), i]));
+    return appState.pickedSlugs.map(s => bySlug.get(s)).filter(Boolean);
+  }
 
   function getPickedItems() {
-    const bySlug = new Map(appState.catalog.map(i => [computeSlug(i.brandId, i.model), i]));
-    const picked = appState.pickedSlugs.map(s => bySlug.get(s)).filter(Boolean);
+    const picked = getSelectedCatalogItems();
     if (picked.length > 0) return picked;
     return FEATURED_WORKBENCH_ITEMS.slice(0, 5).map(f => ({
       brandId: f.brandId, brand: f.brand, model: f.model, kind: f.kind, tags: f.detail, localImg: f.img,
@@ -993,6 +1074,12 @@
     const isUsingUserPicks = appState.pickedSlugs.length > 0;
 
     controls.innerHTML = `
+      <div class="studio-presets">
+        <div class="studio-sec-head"><span class="studio-sec-title">一键风格预设</span></div>
+        <div class="studio-chip-grid">
+          ${WEB_POSTER_PRESETS.map((preset, index) => `<button type="button" class="studio-chip" data-wp-preset="${index}" aria-pressed="false">${preset.name}</button>`).join('')}
+        </div>
+      </div>
       <div>
         <div class="studio-sec-head">
           <span class="studio-sec-title">出镜装备与展示顺序（${items.length}/6）</span>
@@ -1097,6 +1184,16 @@
       </div>
     `;
 
+    syncWebPresetButtons(controls);
+    controls.querySelectorAll('[data-wp-preset]').forEach(button => {
+      const index = Number(button.dataset.wpPreset);
+      button.onclick = () => {
+        const { cardTheme, cardLayout, cardAccent, cardTagline } = WEB_POSTER_PRESETS[index];
+        Object.assign(appState, { cardTheme, cardLayout, cardAccent, cardTagline });
+        renderWebPoster();
+        controls.querySelector('[data-wp-preset="' + index + '"]').focus({ preventScroll: true });
+      };
+    });
     controls.querySelectorAll('[data-rm-slug]').forEach(b => {
       b.onclick = () => { appState.pickedSlugs = appState.pickedSlugs.filter(x => x !== b.dataset.rmSlug); updateLoadoutBadge(); renderGearGrid(); renderWebPoster(); };
     });
@@ -1134,7 +1231,11 @@
     document.getElementById('wpTitle').oninput = (e) => { appState.cardTitle = e.target.value; drawWebPosterCanvas(canvas, items); };
     document.getElementById('wpHandle').oninput = (e) => { appState.playerHandle = e.target.value; saveWebProfile(true); drawWebPosterCanvas(canvas, items); };
     document.getElementById('wpSubtitle').oninput = (e) => { appState.cardSubtitle = e.target.value; drawWebPosterCanvas(canvas, items); };
-    document.getElementById('wpTagline').oninput = (e) => { appState.cardTagline = e.target.value; drawWebPosterCanvas(canvas, items); };
+    document.getElementById('wpTagline').oninput = (e) => {
+      appState.cardTagline = e.target.value;
+      syncWebPresetButtons(controls);
+      drawWebPosterCanvas(canvas, items);
+    };
     document.getElementById('wpSensInp').oninput = (e) => { const v = Number(e.target.value); if (v > 0) { appState.sens = v; drawWebPosterCanvas(canvas, items); } };
     document.getElementById('wpDpiInp').oninput = (e) => { const v = Number(e.target.value); if (v >= 100) { appState.dpi = v; drawWebPosterCanvas(canvas, items); } };
     document.getElementById('wpPollInp').oninput = (e) => { appState.cardPolling = e.target.value; drawWebPosterCanvas(canvas, items); };
@@ -1166,10 +1267,24 @@
   }
 
   async function drawWebPosterCanvas(canvas, items) {
+    const version = ++webPosterRenderVersion;
+    const exportButtons = ['wpCopyBtn', 'wpDownloadBtn'].map(id => document.getElementById(id));
+    exportButtons.forEach(button => { button.disabled = true; });
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
     const theme = WEB_POSTER_THEMES.find(t => t.id === appState.cardTheme) || WEB_POSTER_THEMES[0];
     const isLight = Boolean(theme.light);
+    const [wpImg, loaded, avImg] = await Promise.all([
+      theme.img ? loadCorsImage(theme.img, '') : null,
+      Promise.all(items.map(it => {
+        if (it.localImg) return loadCorsImage(it.localImg, '');
+        const u = imgUrlsForItem(it);
+        return loadCorsImage(u.primary, u.fallback);
+      })),
+      appState.playerAvatar ? loadCorsImage(appState.playerAvatar, '') : null,
+    ]);
+    if (version !== webPosterRenderVersion) return;
+    exportButtons.forEach(button => { button.disabled = false; });
 
     // 1. Background (Solid Editorial or Real Optical Wallpaper)
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
@@ -1178,9 +1293,7 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    if (theme.img) {
-      const wpImg = await loadCorsImage(theme.img, '');
-      if (wpImg) {
+    if (wpImg) {
         const sc = Math.max(W / wpImg.width, H / wpImg.height);
         const dw = wpImg.width * sc, dh = wpImg.height * sc;
         ctx.save();
@@ -1188,7 +1301,6 @@
         ctx.fillStyle = 'rgba(7, 10, 16, 0.56)';
         ctx.fillRect(0, 0, W, H);
         ctx.restore();
-      }
     }
 
     const accent = appState.cardAccent || (isLight ? '#0066CC' : '#5E9EFF');
@@ -1222,12 +1334,6 @@
       ctx.font = '500 27px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
       ctx.fillText(appState.cardSubtitle.slice(0, 32), pad, 252);
     }
-
-    const loaded = await Promise.all(items.map(it => {
-      if (it.localImg) return loadCorsImage(it.localImg, '');
-      const u = imgUrlsForItem(it);
-      return loadCorsImage(u.primary, u.fallback);
-    }));
 
     const g = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
     const cm = computeCm360(g, appState.dpi, appState.sens);
@@ -1403,9 +1509,7 @@
 
     // Bottom-Left Owner Avatar + Signature & Bottom-Right Brand Stamp
     let footTextX = pad;
-    if (appState.playerAvatar) {
-      const avImg = await loadCorsImage(appState.playerAvatar, '');
-      if (avImg) {
+    if (avImg) {
         const avSz = 54;
         const avY = footerY - avSz * 0.68;
         ctx.save();
@@ -1415,7 +1519,6 @@
         ctx.drawImage(avImg, pad, avY, avSz, avSz);
         ctx.restore();
         footTextX = pad + avSz + 16;
-      }
     }
     ctx.fillStyle = ink1; ctx.font = '600 28px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.fillText(appState.playerHandle || '@K ONE 外设玩家', footTextX, footerY);
@@ -1656,6 +1759,14 @@
     const ssBtn = document.getElementById('dlSmartScreenToggle');
     const ssBox = document.getElementById('dlSmartScreenBox');
     if (ssBtn && ssBox) ssBtn.onclick = () => { ssBox.style.display = ssBox.style.display === 'none' ? 'block' : 'none'; };
+    initMobileDownloadGuide();
+    document.getElementById('gearPickClear').onclick = () => {
+      appState.pickedSlugs = [];
+      updateLoadoutBadge();
+      renderGearGrid();
+      document.getElementById('libSearchInput').focus({ preventScroll: true });
+      showToast('已清空外设卡选品');
+    };
 
     document.getElementById('cmdOpenBtn').onclick = openCmdModal;
     document.getElementById('cmdBackdrop').onclick = (e) => { if (e.target.id === 'cmdBackdrop') closeCmdModal(); };
@@ -1678,7 +1789,7 @@
     document.getElementById('detailBackdrop').onclick = (e) => { if (e.target.id === 'detailBackdrop') closeDetailDrawer(); };
 
     window.addEventListener('hashchange', () => {
-      const h = location.hash.replace(/^#/, '');
+      const h = location.hash.replace(/^#/, '') || 'home';
       if (VALID_VIEWS.includes(h) && h !== appState.route) navigateTo(h, false);
     });
     const initHash = location.hash.replace(/^#/, '');
@@ -1707,6 +1818,7 @@
       renderAppleShelf();
       renderKindRail();
       renderGearGrid();
+      updateLoadoutBadge();
       if (appState.route === 'studio') renderWebPoster();
     }
   }
