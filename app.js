@@ -927,6 +927,12 @@
     const g = GAMES.find(x => x.id === appState.gameId) || GAMES[0];
     const cm = computeCm360(g, appState.dpi, appState.sens);
     const edpi = Math.round(appState.dpi * appState.sens);
+    const padW = Number(appState.padWidthCm) || 45;
+    const turn180 = cm / 2;
+    const padRatio = Math.max(6, Math.min(100, (turn180 / Math.max(15, padW)) * 100));
+    const padOk = turn180 <= padW * 0.88;
+    const valMin = (360 * 2.54 / (0.07 * Math.max(100, appState.dpi) * (padW * 1.85))).toFixed(3);
+    const valMax = (360 * 2.54 / (0.07 * Math.max(100, appState.dpi) * Math.max(22, padW * 0.72))).toFixed(3);
     const tier = cm < 25 ? '手腕流 · 高敏' : (cm <= 42 ? '均衡流 · 主流竞技' : (cm <= 60 ? '手臂流 · 精准控枪' : '超低敏 · 极稳定位'));
 
     root.innerHTML = `
@@ -950,6 +956,32 @@
             <label>游戏内灵敏度</label>
             <input type="number" id="cvSens" min="0.01" max="100" step="0.01" value="${appState.sens}" />
             <div class="mini-chips">${(g.id === 'valorant' ? [0.25, 0.35, 0.45] : (g.id === 'pubg' ? [35, 42, 50] : [0.8, 1.2, 1.8])).map(v => `<button type="button" class="mini-chip" data-csens="${v}">${v}</button>`).join('')}</div>
+          </div>
+        </div>
+
+        <div class="conv-pad-box">
+          <div class="conv-pad-head">
+            <span>鼠标垫可用宽度：<strong class="mono">${padW} cm</strong></span>
+            <span class="mono" style="color:${padOk ? '#34D399' : '#FBBF24'}">180° 需 ${turn180.toFixed(1)} cm ${padOk ? '· 一划够转 ✓' : '· 偏紧凑'}</span>
+          </div>
+          <input type="range" id="cvPadSlider" min="25" max="80" step="1" value="${padW}" style="width:100%;margin:6px 0" />
+          <div class="conv-pad-track"><div class="conv-pad-fill ${padOk ? '' : 'warn'}" style="width:${padRatio}%"></div></div>
+          <div class="conv-pad-note">按 ${padW}cm 可用空间，无畏契约推荐区间 <strong class="mono">${valMin} ~ ${valMax}</strong>（@ ${appState.dpi} DPI）</div>
+        </div>
+
+        <div class="studio-pro-upsell" style="margin-top:4px">
+          <div class="studio-pro-head">
+            <strong>🎯 想要 1:1 无畏契约原生找敏靶场与真 8000Hz 检测？</strong>
+          </div>
+          <div class="studio-pro-perks">
+            <span>✦ 原生 Windows Raw Input · 零反作弊风险</span>
+            <span>✦ 6 轮 PSA 智能找敏 + 4 阶段单枪轨迹回放</span>
+            <span>✦ 10cm 真实 DPI 偏差补偿 + 8000Hz 示波曲线</span>
+            <span>✦ Windows 6/11 指针速度与关闭鼠标加速体检</span>
+          </div>
+          <div class="studio-pro-foot">
+            <span>瞬驱桌面客户端免费内置 · 不碰游戏进程</span>
+            <a href="#download" class="pill-btn pill-primary pill-sm" id="cvLabDlBtn">免费下载桌面客户端 →</a>
           </div>
         </div>
       </div>
@@ -981,6 +1013,10 @@
     document.getElementById('cvDpi').oninput = (e) => { const v = Number(e.target.value); if (v >= 100) { appState.dpi = v; appState.targetDpi = v; renderConverter(); } };
     document.getElementById('cvSens').oninput = (e) => { const v = Number(e.target.value); if (v > 0) { appState.sens = v; renderConverter(); } };
     document.getElementById('cvTargetDpi').oninput = (e) => { const v = Number(e.target.value); if (v >= 100) { appState.targetDpi = v; renderConverter(); } };
+    const padSlider = document.getElementById('cvPadSlider');
+    if (padSlider) padSlider.oninput = (e) => { appState.padWidthCm = Number(e.target.value) || 45; renderConverter(); };
+    const labDl = document.getElementById('cvLabDlBtn');
+    if (labDl) labDl.onclick = (e) => { e.preventDefault(); navigateTo('download'); };
     root.querySelectorAll('[data-cdpi]').forEach(b => b.onclick = () => { appState.dpi = Number(b.dataset.cdpi); appState.targetDpi = appState.dpi; renderConverter(); });
     root.querySelectorAll('[data-csens]').forEach(b => b.onclick = () => { appState.sens = Number(b.dataset.csens); renderConverter(); });
     root.querySelectorAll('[data-copy-sens]').forEach(b => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copySens); showToast(`已复制 ${b.dataset.copyGame} 等效灵敏度：${b.dataset.copySens}`); });

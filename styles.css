@@ -1466,3 +1466,33 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .gear-pick-dock { transition: none; }
 }
+
+.conv-pad-box {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+.conv-pad-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.conv-pad-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.conv-pad-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #34D399, #5E9EFF);
+  transition: width 0.2s ease;
+}
+.conv-pad-fill.warn { background: linear-gradient(90deg, #F59E0B, #EF4444); }
+.conv-pad-note { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); }
